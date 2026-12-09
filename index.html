@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bayou Wonder — Printify 300 DPI Design, Joke & Listing Studio (v10 — fixed: pricing + how-to + shortcuts restored, family-friendly jokes)</title>
+<style>
+  :root {
+    --bg: #0d1211;
+    --panel: #141b19;
+    --panel-2: #1b2421;
+    --border: #2a3833;
+    --text: #eef3f0;
+    --muted: #9eb0a7;
+    --accent: #38bdf8;
+    --accent-2: #34d399;
+    --gold: #f59e0b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, #13251f 0%, #101922 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.18rem;
+    letter-spacing: 0.2px;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .badge-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+  .container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 395px 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 1020px) {
+    .container { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+  .dropzone {
+    border: 2px dashed #3b5249;
+    background: rgba(52, 211, 153, 0.05);
+    border-radius: var(--radius);
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent-2);
+    background: rgba(52, 211, 153, 0.12);
+  }
+  .dropzone strong {
+    display: block;
+    font-size: 0.96rem;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .dropzone span {
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  .design-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .design-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 9px;
+    border-radius: 8px;
+    font-size: 0.77rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .design-btn small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.7rem;
+    margin-top: 2px;
+  }
+  .design-btn:hover, .design-btn.active {
+    border-color: var(--gold);
+    background: rgba(245, 158, 11, 0.1);
+    color: #fde68a;
+  }
+  .control-group {
+    margin-top: 13px;
+  }
+  label {
+    display: block;
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  select, input[type="text"], textarea {
+    width: 100%;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+    font-family: inherit;
+  }
+  textarea {
+    resize: vertical;
+    line-height: 1.4;
+  }
+  .joke-bar {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 7px;
+    margin-top: 6px;
+  }
+  .joke-btn {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .joke-btn:hover {
+    background: rgba(245, 158, 11, 0.24);
+  }
+  .color-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .color-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+  }
+  input[type="color"] {
+    width: 28px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.83rem;
+  }
+  .toggle-row:last-child { border-bottom: none; }
+  .toggle-row input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent-2);
+    cursor: pointer;
+  }
+  .slider-row { margin-top: 8px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.79rem;
+    color: var(--muted);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    margin-top: 3px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 13px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 0.87rem;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.05s ease;
+    margin-top: 8px;
+  }
+  .btn:active { transform: scale(0.99); }
+  .btn-primary {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #04130d;
+  }
+  .btn-pack {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #04121d;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+  }
+  .stat-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .stat-box .k {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .stat-box .v {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .status-green { color: var(--accent-2); }
+  .listing-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .listing-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .listing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 780px) {
+    .listing-grid { grid-template-columns: 1fr; }
+  }
+  .download-banner {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.10));
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 10px;
+    padding: 11px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .download-banner .title {
+    font-weight: 700;
+    color: var(--accent-2);
+    font-size: 0.92rem;
+  }
+  .download-banner .meta {
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .download-banner .banner-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .download-banner .filename {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 5px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #d1fae5;
+  }
+  .preview-shell {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .toolbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mini-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .mini-btn-accent {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--accent);
+  }
+  .mini-btn-green {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: var(--accent-2);
+  }
+  .canvas-stage {
+    background-image:
+      linear-gradient(45deg, #1a211f 25%, transparent 25%),
+      linear-gradient(-45deg, #1a211f 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #1a211f 75%),
+      linear-gradient(-45deg, transparent 75%, #1a211f 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    background-color: #121716;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  #previewCanvas {
+    max-width: 100%;
+    max-height: 530px;
+    border-radius: 4px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  }
+  .pack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .pack-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+  }
+  .pack-card strong { display: block; color: var(--text); }
+  .pack-card span { display: block; color: var(--muted); font-size: 0.72rem; }
+  .pack-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .pack-dl-btn {
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    color: var(--accent-2);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pack-copy-btn {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.71rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pack-dl-btn:disabled, .pack-copy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .queue-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .queue-item {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px;
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .queue-item.active {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 1px var(--accent-2);
+  }
+  .queue-thumb {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #0d1110;
+    flex-shrink: 0;
+  }
+  .queue-meta { overflow: hidden; font-size: 0.79rem; }
+  .queue-meta .name {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .queue-meta .sub { color: var(--muted); font-size: 0.73rem; }
+  .log-box {
+    background: #0b0f0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.76rem;
+    color: #b7cbc1;
+    max-height: 115px;
+    overflow-y: auto;
+  }
+  .empty-hint {
+    color: var(--muted);
+    text-align: center;
+    max-width: 460px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Bayou Wonder — Printify 300 DPI Design, Joke &amp; Listing Studio</h1>
+    <p>Wait. Watch. Wander. &amp; Wonder. • Animal Joke Generator + Auto Shopify/Printify Descriptions + 300 DPI Export</p>
+  </div>
+  <div class="badge-bar">
+    <span class="pill">Pro · $12/mo</span>
+    <span class="pill">Bayou Animal Jokes</span>
+    <span class="pill">Auto Listing Descriptions</span>
+    <span class="pill">300 DPI Printify Export</span>
+  </div>
+</header>
+
+<div style="max-width:1480px;margin:0 auto;padding:18px 18px 0;">
+  <div class="card" style="margin-bottom:0;">
+    <h2 style="margin-bottom:8px;">How to Use Bayou Wonder Studio</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-size:0.84rem;color:var(--muted);">
+      <div><strong style="color:var(--text);">1. Add artwork</strong><br>Drop a photo, click to browse, or paste with Ctrl+V. Works with JPG, PNG, or WEBP.</div>
+      <div><strong style="color:var(--text);">2. Choose an animal</strong><br>Pick a Louisiana critter or leave on Auto. This drives joke suggestions and listing copy.</div>
+      <div><strong style="color:var(--text);">3. Generate a joke (optional)</strong><br>Click &ldquo;Generate Funny Joke&rdquo; or press J. Use &ldquo;Put Joke on Design&rdquo; to apply it as the headline.</div>
+      <div><strong style="color:var(--text);">4. Pick a design style</strong><br>Choose from 8 styles (Clean, Apex Crest, Neon, Grunge, Tactical, Quote, Badge, Sticker). Press 1&ndash;8 as shortcuts.</div>
+      <div><strong style="color:var(--text);">5. Set headline &amp; colors</strong><br>Edit the top line and sub-caption. Adjust Primary Ink and Accent Gold, or auto-sample colors from the photo.</div>
+      <div><strong style="color:var(--text);">6. Choose product preset</strong><br>Select a Printify target (shirt, hoodie, poster, mug, tote, sticker, cap) or leave on Auto-Match.</div>
+      <div><strong style="color:var(--text);">7. Export</strong><br>Download a single 300 DPI PNG or the full 8-product ZIP pack. Each file includes a checklist for Printify upload.</div>
+      <div><strong style="color:var(--text);">8. Copy listing text</strong><br>The tool auto-writes a product title, description, and SEO tags. Copy and paste into Shopify or Printify.</div>
+    </div>
+    <p style="margin:12px 0 0;font-size:0.8rem;color:var(--muted);">
+      <strong>Keyboard shortcuts:</strong> J = next joke &middot; 1&ndash;8 = design styles &middot; Ctrl+V = paste image.<br>
+      <strong>What you get:</strong> True 300 DPI PNGs sized for Printify, ready-to-paste listing copy, and an 8-product pack ZIP. No account required for local use.
+    </p>
+  </div>
+</div>
+
+<div style="max-width:1480px;margin:0 auto;padding:12px 18px 0;">
+  <div class="card">
+    <h2 style="margin-bottom:8px;">Get Bayou Wonder Studio</h2>
+    <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);">
+      Unlimited 300 DPI exports, all 8 design styles, joke generator, and ready-to-paste listing copy.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+      <a href="https://buy.stripe.com/fZu4gA5FVgYLevka0V5c408" target="_blank" rel="noopener" style="text-decoration:none;">
+        <div style="background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;">Monthly</div>
+          <div style="font-size:1.3rem;font-weight:700;color:var(--accent-2);margin:4px 0;">$12</div>
+          <div style="font-size:0.78rem;color:var(--text);">per month</div>
+        </div>
+      </a>
+      <a href="https://buy.stripe.com/4gM3cw5FV8sfaf48WR5c409" target="_blank" rel="noopener" style="text-decoration:none;">
+        <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.4);border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;">Annual &middot; Best value</div>
+          <div style="font-size:1.3rem;font-weight:700;color:var(--accent-2);margin:4px 0;">$99</div>
+          <div style="font-size:0.78rem;color:var(--text);">per year &middot; save ~30%</div>
+        </div>
+      </a>
+      <a href="https://buy.stripe.com/bJe8wQ7O3fUH72Sehb5c40a" target="_blank" rel="noopener" style="text-decoration:none;">
+        <div style="background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;">
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;">Lifetime</div>
+          <div style="font-size:1.3rem;font-weight:700;color:var(--gold);margin:4px 0;">$149</div>
+          <div style="font-size:0.78rem;color:var(--text);">one-time &middot; forever</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- LEFT SIDEBAR -->
+  <aside class="card">
+    <h2>1. Drop Photo or Artwork</h2>
+    <div id="dropzone" class="dropzone">
+      <strong>Drop JPG, PNG, or WEBP here</strong>
+      <span>or click to browse • also supports Ctrl+V paste</span>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden />
+    </div>
+
+    <div class="control-group">
+      <h2>2. Animal / Wildlife Selector &amp; Funny Joke Generator</h2>
+      <label for="animalSelect">Louisiana Critter / Subject</label>
+      <select id="animalSelect">
+        <option value="auto">✨ Auto-Detect from Filename (or General Bayou)</option>
+        <optgroup label="🦆 Louisiana Ducks &amp; Geese">
+          <option value="mallard">🦆 Mallard Duck (Greenhead)</option>
+          <option value="wood_duck">🦆 Wood Duck</option>
+          <option value="teal_duck">🦆 Blue-Winged / Green-Winged Teal</option>
+          <option value="whistling_duck">🦆 Black-Bellied Whistling Duck</option>
+          <option value="canada_goose">🪿 Canada Goose (Honker)</option>
+          <option value="snow_goose">🪿 Snow &amp; Specklebelly Goose</option>
+        </optgroup>
+        <optgroup label="🦢 Wading Birds &amp; Raptors">
+          <option value="egret">🦢 Great Egret / Snowy Egret</option>
+          <option value="blue_heron">🪶 Great Blue Heron / Night Heron</option>
+          <option value="spoonbill">🦩 Roseate Spoonbill</option>
+          <option value="gallinule">🐦 Purple Gallinule</option>
+          <option value="limpkin">🐦 Louisiana Limpkin</option>
+          <option value="pelican">🦤 Brown Pelican</option>
+          <option value="osprey">🦅 Osprey &amp; Bald Eagle</option>
+          <option value="owl">🦉 Barred Owl ("Who Cooks For You")</option>
+        </optgroup>
+        <optgroup label="🐊 Reptiles &amp; Amphibians">
+          <option value="gator">🐊 American Alligator</option>
+          <option value="turtle">🐢 Bayou Snapping / Box Turtle</option>
+          <option value="frog">🐸 Green Tree Frog / Bullfrog</option>
+        </optgroup>
+        <optgroup label="🦌 Louisiana Mammals">
+          <option value="deer">🦌 White-Tailed Deer</option>
+          <option value="black_bear">🐻 Louisiana Black Bear</option>
+          <option value="otter">🦦 River Otter</option>
+          <option value="nutria">🦫 Bayou Nutria</option>
+          <option value="raccoon">🦝 Bayou Raccoon (Trash Panda)</option>
+          <option value="squirrel">🐿️ Fox &amp; Gray Squirrel</option>
+          <option value="armadillo">🦔 Nine-Banded Armadillo</option>
+          <option value="opossum"> opossum — Virginia Opossum</option>
+        </optgroup>
+        <optgroup label="🦞 Seafood, Fish &amp; Insects">
+          <option value="crawfish">🦞 Louisiana Crawfish</option>
+          <option value="crab">🦀 Bayou Blue Crab</option>
+          <option value="redfish">🐟 Redfish &amp; Speckled Trout</option>
+          <option value="dragonfly">🪰 Swamp Dragonfly</option>
+        </optgroup>
+        <optgroup label="🌿 General">
+          <option value="general">🌿 General Bayou &amp; Swamp Life</option>
+        </optgroup>
+      </select>
+      <div class="joke-bar">
+        <button id="randomJokeBtn" type="button" class="joke-btn">😂 Generate Funny Joke</button>
+        <button id="putJokeOnDesignBtn" type="button" class="mini-btn mini-btn-accent">Put Joke on Design</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <h2>3. One-Click Merch Design Builder</h2>
+      <div class="design-grid">
+        <button type="button" class="design-btn active" data-design="clean_art">
+          🖼️ Clean Print Only
+          <small>Pure repaired photo/art</small>
+        </button>
+        <button type="button" class="design-btn" data-design="apex_crest">
+          🔥 Apex Bayou Crest
+          <small>Distressed shield + fangs/rays</small>
+        </button>
+        <button type="button" class="design-btn" data-design="neon_synth">
+          ⚡ Bayou Outrun Glow
+          <small>Sunset stripes + neon edge</small>
+        </button>
+        <button type="button" class="design-btn" data-design="grunge_wanted">
+          💀 Swamp Outlaw Wanted
+          <small>Weathered heavy-ink poster</small>
+        </button>
+        <button type="button" class="design-btn" data-design="tactical_patch">
+          🛡️ Acadiana Expedition Patch
+          <small>Stitched tactical morale badge</small>
+        </button>
+        <button type="button" class="design-btn" data-design="funny_tee">
+          😂 Bold Quote Merch
+          <small>Photo + giant punchline text</small>
+        </button>
+        <button type="button" class="design-btn" data-design="vintage_badge">
+          🧭 Bayou Emblem Badge
+          <small>Arch title + double ring</small>
+        </button>
+        <button type="button" class="design-btn" data-design="diecut_sticker">
+          🏷️ Die-Cut Sticker Border
+          <small>White contour + drop shadow</small>
+        </button>
+      </div>
+
+      <div style="margin-top:9px;">
+        <label for="titleText">Headline / Top Line</label>
+        <input id="titleText" type="text" placeholder="e.g., GREAT EGRET • LACASSINE BAYOU" />
+      </div>
+      <div style="margin-top:7px;">
+        <label for="subText">Punchline / Sub-Caption</label>
+        <input id="subText" type="text" value="BAYOU WONDER • WAIT. WATCH. WANDER. & WONDER." />
+      </div>
+
+      <div class="color-row">
+        <div class="color-box">
+          <span>Primary Ink</span>
+          <input id="primaryColor" type="color" value="#15382e" />
+        </div>
+        <div class="color-box">
+          <span>Accent Gold</span>
+          <input id="accentColor" type="color" value="#d97706" />
+        </div>
+      </div>
+      <button id="sampleColorsBtn" type="button" class="mini-btn" style="width:100%;margin-top:7px;" disabled>
+        ✨ Auto-Sample Colors From Loaded Photo
+      </button>
+    </div>
+
+    <div class="control-group">
+      <label for="presetSelect">4. Printify Target Preset</label>
+      <select id="presetSelect">
+        <option value="auto">✨ Auto-Match Best Printify Preset (Zero Heavy Stretch)</option>
+        <option value="shirt_full">Unisex T-Shirt — Full Front (4500 × 5400 px • 15"×18")</option>
+        <option value="hoodie_front">Hoodie / Crewneck — Large Front (4200 × 4800 px • 14"×16")</option>
+        <option value="poster_12x16">Fine Art Poster 12"×16" (3600 × 4800 px)</option>
+        <option value="poster_16x12">Fine Art Landscape 16"×12" (4800 × 3600 px)</option>
+        <option value="mug_11">11 oz Ceramic Mug Wrap (2550 × 1050 px • 8.5"×3.5")</option>
+        <option value="tote_bag">Canvas Tote Bag 12"×12" (3600 × 3600 px)</option>
+        <option value="sticker_4x4">Die-Cut Sticker / Magnet 4"×4" (1200 × 1200 px)</option>
+        <option value="trucker_cap">Trucker Cap Front (1650 × 750 px • 5.5"×2.5")</option>
+        <option value="dad_cap">Classic Dad Cap / Left Chest (1200 × 675 px)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="bgMode">5. Canvas Backdrop Fill</label>
+      <select id="bgMode">
+        <option value="smart_product">✨ Smart by Product (Transparent Apparel/Stickers • White/Cream Posters &amp; Mugs)</option>
+        <option value="transparent">Transparent PNG (Force Alpha)</option>
+        <option value="cream">Natural Warm Cream (#F6F1E7)</option>
+        <option value="white">Pure White (#FFFFFF)</option>
+        <option value="black">Rich Bayou Dark (#0E1714)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <h2>6. Automatic Photo Repair</h2>
+      <div class="toggle-row">
+        <span>Auto-Trim Solid Borders</span>
+        <input id="optTrim" type="checkbox" checked />
+      </div>
+      <div class="toggle-row">
+        <span>Remove White/Light Paper Background</span>
+        <input id="optKnockout" type="checkbox" />
+      </div>
+      <div class="toggle-row">
+        <span>Denoise + Auto-Levels + Edge Restore</span>
+        <input id="optRepair" type="checkbox" checked />
+      </div>
+      <div class="toggle-row">
+        <span>Show Printify Safe-Zone Guide (Preview Only)</span>
+        <input id="optGuides" type="checkbox" checked />
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-head">
+          <span>Detail Crispness</span>
+          <span id="sharpVal">35%</span>
+        </div>
+        <input id="sharpSlider" type="range" min="0" max="100" value="35" />
+      </div>
+    </div>
+
+    <button id="downloadCurrentBtn" class="btn btn-primary" disabled>
+      Download Designed 300 DPI PNG
+    </button>
+    <button id="download8PackBtn" class="btn btn-pack" disabled>
+      Download 8-Product Printify Pack (.ZIP)
+    </button>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="k">Active Design Style</div>
+        <div id="statDesign" class="v" style="color:#fde68a;">Clean Print Only</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">Target Printify Product</div>
+        <div id="statTarget" class="v">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">Resolved Background</div>
+        <div id="statBg" class="v">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="k">Printify Status</div>
+        <div id="statStatus" class="v status-green">Ready for Upload</div>
+      </div>
+    </div>
+
+    <div id="downloadBanner" class="download-banner" hidden>
+      <div>
+        <div id="bannerTitle" class="title">Downloaded for: —</div>
+        <div id="bannerMeta" class="meta">Upload this file directly to your Printify product template.</div>
+      </div>
+      <div class="banner-right">
+        <div id="bannerFilename" class="filename">—</div>
+        <button id="bannerCopyChecklistBtn" class="mini-btn mini-btn-accent">Copy Upload Checklist</button>
+      </div>
+    </div>
+
+    <div class="preview-shell">
+      <div class="preview-toolbar">
+        <strong id="activeFileName">No file loaded yet</strong>
+        <div class="toolbar-actions">
+          <button id="holdOrigBtn" class="mini-btn" disabled>Hold to Compare Raw Photo</button>
+          <button id="copyChecklistBtn" class="mini-btn mini-btn-accent" disabled>Copy Printify Checklist</button>
+        </div>
+      </div>
+      <div class="canvas-stage">
+        <div id="emptyHint" class="empty-hint">
+          Drop or paste (Ctrl+V) any photo or drawing. Click <b>😂 Generate Funny Joke</b> to spin up Louisiana critter humor onto your shirt/mug/sticker design and auto-generate ready-to-paste Shopify &amp; Printify product descriptions!
+        </div>
+        <canvas id="previewCanvas" hidden></canvas>
+      </div>
+    </div>
+
+    <!-- AUTO-GENERATED SHOPIFY & PRINTIFY LISTING STUDIO -->
+    <div class="listing-card">
+      <div class="listing-head">
+        <h2 style="margin:0;">Auto-Generated Shopify &amp; Printify Listing Copy</h2>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <select id="descTone" style="width:auto;padding:5px 9px;font-size:0.78rem;">
+            <option value="story">🌿 Bayou Wonder Fine-Art &amp; Nature Story</option>
+            <option value="funny">😂 Funny Critter &amp; Gift Shop Copy</option>
+          </select>
+          <button id="regenDescBtn" type="button" class="mini-btn">↻ Regenerate Copy</button>
+          <button id="copyFullListingBtn" type="button" class="mini-btn mini-btn-green">📋 Copy Title + Description + Tags</button>
+        </div>
+      </div>
+      <div class="listing-grid">
+        <div>
+          <label for="listingTitleBox">Product Title</label>
+          <input id="listingTitleBox" type="text" placeholder="Auto-generated product title..." />
+          <label for="listingTagsBox" style="margin-top:8px;">Shopify / Printify SEO Tags</label>
+          <input id="listingTagsBox" type="text" placeholder="Auto-generated tags..." />
+        </div>
+        <div>
+          <label for="listingDescBox">Product Description (Ready to Paste into Shopify / Printify)</label>
+          <textarea id="listingDescBox" rows="5" placeholder="Drop a photo or pick an animal to auto-generate product description..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>8-Product Printify Pack — Applies Your Active Design &amp; Joke to All 8 Products</h2>
+      <div id="packGrid" class="pack-grid"></div>
+    </div>
+
+    <div class="card">
+      <h2>Loaded Batch Queue (<span id="queueCount">0</span>)</h2>
+      <div id="queueList" class="queue-list"></div>
+    </div>
+
+    <div class="card">
+      <h2>Design, Joke &amp; 300 DPI Pipeline Log</h2>
+      <div id="logBox" class="log-box">Studio initialized. Pick an animal joke or drop/paste (Ctrl+V) a photo to begin.</div>
+    </div>
+  </main>
+</div>
+
+<script>
+const ANIMAL_DATA = {
+  mallard: {
+    name: "Mallard Duck",
+    short: "LOUISIANA MALLARD",
+    habitat: "the flooded timber and coastal marshes of South Louisiana",
+    jokes: [
+      { top: "JUST WINGING IT", sub: "LOUISIANA MARSH EDITION" },
+      { top: "GET YOUR DUCKS IN A ROW", sub: "THEN GO FISHING IN ACADIANA" },
+      { top: "WHAT THE DUCK?", sub: "IT'S TOO EARLY FOR THE BLIND" },
+      { top: "QUIET ON THE OUTSIDE", sub: "PADDLING LIKE CRAZY UNDERWATER" },
+      { top: "GREENHEAD STATE OF MIND", sub: "SOUTH LOUISIANA FLYWAY" },
+      { top: "DUCK YEAH", sub: "BAYOU MORNINGS HIT DIFFERENT" },
+      { top: "ZERO FOWL PLAY", sub: "JUST LIVING THAT WETLAND LIFE" },
+      { top: "BORN TO DABBLE", sub: "IN THE LOUISIANA MARSH" }
+    ]
+  },
+  wood_duck: {
+    name: "Wood Duck",
+    short: "LOUISIANA WOOD DUCK",
+    habitat: "shaded cypress swamps and quiet bayou backwaters",
+    jokes: [
+      { top: "DRESSED TO IMPRESS", sub: "BEST FEATHERS IN THE CYPRESS SWAMP" },
+      { top: "WOOD YOU LOOK AT THAT", sub: "NATURAL BAYOU ROYALTY" },
+      { top: "TOO FANCY FOR THE POND", sub: "ACADIANA SWAMP COUTURE" },
+      { top: "CYPRESS SWAMP SUPERMODEL", sub: "NO FILTER REQUIRED" },
+      { top: "BORN WITH A MOHAWK", sub: "RAISED IN THE LOUISIANA BAYOU" },
+      { top: "WOOD DUCK VIBES", sub: "QUIET WATERS & BOLD COLORS" },
+      { top: "OUTSHINING THE SUNRISE", sub: "DEEP IN THE ATCHAFALAYA" }
+    ]
+  },
+  teal_duck: {
+    name: "Blue-Winged Teal",
+    short: "BAYOU TEAL DUCK",
+    habitat: "coastal Louisiana marsh ponds and refuge flats",
+    jokes: [
+      { top: "SMALL DUCK, FAST WINGS", sub: "JET FIGHTER OF THE MARSH" },
+      { top: "FIRST TO THE BAYOU", sub: "SOUTH LOUISIANA FLYWAY CREW" },
+      { top: "TEAL THE DEAL", sub: "LIFE IS BETTER IN THE WETLANDS" },
+      { top: "LOW FLYING & HIGH SPIRITS", sub: "ACADIANA MARSH PATROL" },
+      { top: "SPEED DEMON OF THE SWAMP", sub: "BLINK AND YOU'LL MISS ME" },
+      { top: "COASTAL MARSH CRUISER", sub: "WAIT. WATCH. WANDER. & WONDER." }
+    ]
+  },
+  whistling_duck: {
+    name: "Black-Bellied Whistling Duck",
+    short: "WHISTLING DUCK",
+    habitat: "cypress trees, rice fields, and bayous across Acadiana",
+    jokes: [
+      { top: "WHISTLE WHILE YOU WANDER", sub: "LOUISIANA BAYOU STYLE" },
+      { top: "PERCHED IN A CYPRESS TREE", sub: "BREAKING ALL THE DUCK RULES" },
+      { top: "PINK BILL, LOUD WHISTLE", sub: "NEIGHBORHOOD MARSH ALARM" },
+      { top: "NOT YOUR AVERAGE DUCK", sub: "SOUTH LOUISIANA ORIGINAL" },
+      { top: "TREE-HUGGING WATERFOWL", sub: "ACADIANA WILDLIFE" },
+      { top: "SINGING AT SUNSET", sub: "OVER THE LOUISIANA BAYOU" }
+    ]
+  },
+  canada_goose: {
+    name: "Canada Goose",
+    short: "HONKING GOOSE",
+    habitat: "open marshlands, lakes, and coastal prairies of Louisiana",
+    jokes: [
+      { top: "PEACE WAS NEVER AN OPTION", sub: "HONK IF YOU LOVE THE BAYOU" },
+      { top: "SILLY GOOSE ON THE LOOSE", sub: "SOUTH LOUISIANA EDITION" },
+      { top: "HONK AROUND & FIND OUT", sub: "OFFICIAL WETLAND BOUNCER" },
+      { top: "FLYING IN V-FORMATION", sub: "BECAUSE I'M THE BOSS" },
+      { top: "ZERO FEAR, MAXIMUM HONK", sub: "DO NOT FEED THE ATTITUDE" },
+      { top: "TALK TO THE WING", sub: "I'M MIGRATING SOUTH" },
+      { top: "PROFESSIONAL HONKER", sub: "WAKING UP THE WHOLE MARSH" }
+    ]
+  },
+  snow_goose: {
+    name: "Snow & Specklebelly Goose",
+    short: "LOUISIANA SNOW GOOSE",
+    habitat: "the coastal prairies and rice fields of Southwest Louisiana",
+    jokes: [
+      { top: "WINTERING IN LOUISIANA", sub: "SMARTEST GOOSE IN THE FLOCK" },
+      { top: "SNOW IN LOUISIANA?", sub: "ONLY WHEN THE GEESE ARRIVE" },
+      { top: "SPECKLEBELLY STATE OF MIND", sub: "SOUTHWEST LOUISIANA PRAIRIES" },
+      { top: "CLOUD OF FEATHERS", sub: "DESCENDING ON ACADIANA" },
+      { top: "TRADED BLIZZARDS FOR BAYOUS", sub: "BEST DECISION EVER" },
+      { top: "NOISY BY NATURE", sub: "CHATTING OVER THE MARSH" }
+    ]
+  },
+  gator: {
+    name: "American Alligator",
+    short: "BAYOU ALLIGATOR",
+    habitat: "the quiet cypress backwaters of South Louisiana",
+    jokes: [
+      { top: "SEE YA LATER, ALLIGATOR", sub: "I'M ON BAYOU TIME NOW" },
+      { top: "NOT A MORNING PERSON", sub: "ESPECIALLY BEFORE COFFEE IN THE SWAMP" },
+      { top: "ZERO STRESS, ALL SCALES", sub: "SUNBATHING LIKE A LOUISIANA LOCAL" },
+      { top: "DON'T WORRY, BE SNAPPY", sub: "WAIT. WATCH. WANDER. & WONDER." },
+      { top: "OFFICIAL SWAMP SECURITY", sub: "NO PASSING WITHOUT SNACKS" },
+      { top: "SWAMP PUPPY ON DUTY", sub: "DO NOT PET WITHOUT GUMBO" },
+      { top: "LOG LIFE CHOSE ME", sub: "5 STARS WOULD BASK AGAIN" },
+      { top: "RESTING GATOR FACE", sub: "ACTUALLY IN A GREAT MOOD" }
+    ]
+  },
+  egret: {
+    name: "Great Egret",
+    short: "GREAT EGRET",
+    habitat: "the misty marshlands of Lake Martin and Lacassine",
+    jokes: [
+      { top: "NO EGRETS", sub: "JUST LIVING THAT BAYOU LIFE" },
+      { top: "TOO GLAM TO GIVE A DAM", sub: "STRUTTING THROUGH THE LOUISIANA MARSH" },
+      { top: "I CAME. I WADED. I CONQUERED.", sub: "ZERO EGRETS IN ACADIANA" },
+      { top: "STATUE MODE ACTIVATED", sub: "WAKE ME WHEN A MINNOW SWIMS BY" },
+      { top: "ELEGANCE IN KNEE-DEEP WATER", sub: "LAKE MARTIN RUNWAY MODEL" },
+      { top: "STANDING ON ONE LEG", sub: "BECAUSE TWO IS TOO MAINSTREAM" },
+      { top: "MARSH SUPERMODEL", sub: "NO FILTER NEEDED IN LACASSINE" }
+    ]
+  },
+  blue_heron: {
+    name: "Great Blue Heron",
+    short: "GREAT BLUE HERON",
+    habitat: "the glassy bayou shallows of Acadiana",
+    jokes: [
+      { top: "BORN TO FISH", sub: "FORCED TO STAND STILL ALL DAY" },
+      { top: "PATIENCE LEVEL: HERON", sub: "WAITING FOR LUNCH IN THE BAYOU" },
+      { top: "ORIGINAL BAYOU ANGLER", sub: "NO TACKLE BOX REQUIRED" },
+      { top: "STARE GAME UNDEFEATED", sub: "DON'T BLINK IN THE SHALLOWS" },
+      { top: "ZEN MASTER OF THE WETLANDS", sub: "STILLNESS IS MY SUPERPOWER" },
+      { top: "FLYING DINOSAUR VIBES", sub: "SIX-FOOT WINGSPAN COMING THROUGH" }
+    ]
+  },
+  spoonbill: {
+    name: "Roseate Spoonbill",
+    short: "ROSEATE SPOONBILL",
+    habitat: "coastal Louisiana wetlands and refuge flats",
+    jokes: [
+      { top: "FLAMINGO WHO?", sub: "I'M 100% LOUISIANA BAYOU PINK" },
+      { top: "BORN TO STAND OUT", sub: "TOO FABULOUS FOR THE SWAMP" },
+      { top: "CAJUN FLAMINGO", sub: "SEASONED WITH SHRIMP & SUNSHINE" },
+      { top: "STIRRING UP TROUBLE", sub: "WITH MY BUILT-IN WOODEN SPOON" },
+      { top: "PASTEL IN A CYPRESS SWAMP", sub: "BREAKING ALL THE DRESS CODES" }
+    ]
+  },
+  gallinule: {
+    name: "Purple Gallinule",
+    short: "PURPLE GALLINULE",
+    habitat: "lily pads and lotus blooms across Lake Martin",
+    jokes: [
+      { top: "WALKING ON LILY PADS", sub: "LIKE I OWN THE BAYOU" },
+      { top: "BIG YELLOW FEET", sub: "BUILT FOR LILY-PAD SURFING" },
+      { top: "JEWEL OF THE SWAMP", sub: "TOO COLORFUL TO HIDE" },
+      { top: "LILY PAD NINJA", sub: "TIPTOEING ACROSS THE MARSH" },
+      { top: "RAINBOW IN THE REEDS", sub: "SOUTH LOUISIANA SHOWSTOPPER" }
+    ]
+  },
+  limpkin: {
+    name: "Louisiana Limpkin",
+    short: "BAYOU LIMPKIN",
+    habitat: "freshwater marshes and apple-snail beds in South Louisiana",
+    jokes: [
+      { top: "APPLE SNAIL CONNOISSEUR", sub: "DINING FINE IN THE MARSH" },
+      { top: "LOUDEST BIRD IN THE BAYOU", sub: "HEARD ME BEFORE YOU SAW ME" },
+      { top: "RARE SWAMP SIGHTING", sub: "WAIT. WATCH. WANDER. & WONDER." },
+      { top: "CURVED BILL, BIG VOICE", sub: "LAKE MARTIN LOCAL" }
+    ]
+  },
+  osprey: {
+    name: "Osprey & Bald Eagle",
+    short: "BAYOU OSPREY",
+    habitat: "tall dead cypress snags overlooking open Louisiana lakes",
+    jokes: [
+      { top: "EYES ON THE PRIZE", sub: "DIVING FEET-FIRST FOR DINNER" },
+      { top: "KING OF THE CYPRESS TOPS", sub: "PATROLLING THE LOUISIANA SKY" },
+      { top: "BORN TO SOAR & SCORE", sub: "ULTIMATE BAYOU FISHERMAN" },
+      { top: "NO NET NEEDED", sub: "TALONS LOCKED & LOADED" },
+      { top: "HIGH ABOVE THE BAYOU", sub: "WATCHING EVERY RIPPLE BELOW" }
+    ]
+  },
+  pelican: {
+    name: "Brown Pelican",
+    short: "LOUISIANA BROWN PELICAN",
+    habitat: "the Gulf coast and barrier islands of Louisiana",
+    jokes: [
+      { top: "I'M A PELICAN", sub: "NOT A PELI-CAN'T" },
+      { top: "OUT TO LUNCH", sub: "CHECK BACK AT LOW TIDE" },
+      { top: "BIG MOUTH, BIGGER HEART", sub: "OFFICIAL STATE BIRD OF LOUISIANA" },
+      { top: "DIVE-BOMBING FOR SNACKS", sub: "10/10 SPLASH SCORE" },
+      { top: "POUCH FULL OF DREAMS", sub: "AND THREE POUNDS OF MULLET" }
+    ]
+  },
+  deer: {
+    name: "Louisiana White-Tailed Deer",
+    short: "BAYOU WHITETAIL",
+    habitat: "bottomland hardwood forests and marsh ridges of Acadiana",
+    jokes: [
+      { top: "OH DEER, IT'S MONDAY", sub: "HEADING BACK TO THE WOODS" },
+      { top: "DOE A DEER, A BAYOU DEER", sub: "WANDERING SOUTH LOUISIANA" },
+      { top: "EARS UP, TAIL FLAGGED", sub: "VANISHING INTO THE PALMETTOS" },
+      { top: "SWAMP GHOST", sub: "SILENT STEPS IN THE MORNING FOG" },
+      { top: "NATURE'S EARLY RISER", sub: "GRAZING AT FIRST LIGHT" }
+    ]
+  },
+  black_bear: {
+    name: "Louisiana Black Bear",
+    short: "LOUISIANA BLACK BEAR",
+    habitat: "the thick Atchafalaya Basin and coastal cheniers",
+    jokes: [
+      { top: "BEAR WITH ME", sub: "I HAVEN'T HAD MY BERRIES YET" },
+      { top: "ATCHAFALAYA LEGEND", sub: "KING OF THE LOUISIANA WOODS" },
+      { top: "UN-BEAR-ABLY CUTE", sub: "FROM A SAFE DISTANCE" },
+      { top: "DO NOT FEED THE LOCALS", sub: "ESPECIALLY THE 400-LB ONES" },
+      { top: "DEEP WOODS WANDERER", sub: "PRIDE OF SOUTH LOUISIANA" }
+    ]
+  },
+  nutria: {
+    name: "Bayou Nutria",
+    short: "SWAMP NUTRIA",
+    habitat: "slow-moving bayous, canals, and marsh banks across Louisiana",
+    jokes: [
+      { top: "ORANGE TEETH, DON'T CARE", sub: "SWIMMING THROUGH THE BAYOU" },
+      { top: "OVERGROWN SWAMP HAMSTER", sub: "LIVING RENT-FREE IN LOUISIANA" },
+      { top: "MUNCHING LILY STEMS", sub: "MINDING MY OWN BAYOU BUSINESS" },
+      { top: "NOT A BEAVER, NOT A RAT", sub: "100% CAJUN MARSH CRITTER" },
+      { top: "WHISKERS & WATERWAYS", sub: "FLOATING DOWN THE CANAL" }
+    ]
+  },
+  otter: {
+    name: "North American River Otter",
+    short: "BAYOU RIVER OTTER",
+    habitat: "winding bayous and secluded marsh channels of South Louisiana",
+    jokes: [
+      { top: "OTTERLY RIDICULOUS", sub: "SLIDING INTO THE WEEKEND" },
+      { top: "SIGNIFICANT OTTER", sub: "FLOATING HAND-IN-HAND ON THE BAYOU" },
+      { top: "NO WORK, ALL PLAY", sub: "THE BAYOU OTTER WAY" },
+      { top: "PROFESSIONAL FISH CHASER", sub: "EXPERT MUD-BANK SLIDER" },
+      { top: "WHISKERS & SPLASHES", sub: "SOUTH LOUISIANA FUN" }
+    ]
+  },
+  squirrel: {
+    name: "Bayou Fox & Gray Squirrel",
+    short: "LOUISIANA SQUIRREL",
+    habitat: "towering live oaks and pecan groves across Acadiana",
+    jokes: [
+      { top: "NUTS ABOUT LOUISIANA", sub: "PECAN GROVE PATROL" },
+      { top: "SORRY I WASN'T LISTENING", sub: "I SAW AN ACORN" },
+      { top: "FLUFFY TAIL, ZERO CHILL", sub: "ACROBAT OF THE LIVE OAKS" },
+      { top: "STASHING PECANS FOR LATER", sub: "FORGETTING WHERE I PUT THEM" },
+      { top: "BORN TO BE NUTTY", sub: "SOUTH LOUISIANA YARD BOSS" }
+    ]
+  },
+  armadillo: {
+    name: "Nine-Banded Armadillo",
+    short: "BAYOU ARMADILLO",
+    habitat: "wooded ridges and country roads across Louisiana",
+    jokes: [
+      { top: "POSSUM ON THE HALF-SHELL", sub: "ROLLING THROUGH LOUISIANA" },
+      { top: "BUILT-IN BODY ARMOR", sub: "STILL JUMPS 3 FEET WHEN STARTLED" },
+      { top: "NIGHTTIME DIGGER", sub: "AERATING YOUR YARD FOR FREE" },
+      { top: "ARMORED & UNBOTHERED", sub: "SOUTH LOUISIANA NIGHT CREW" },
+      { top: "TACTICAL SWAMP TANK", sub: "SLOW & STEADY" }
+    ]
+  },
+  opossum: {
+    name: "Virginia Opossum",
+    short: "BAYOU OPOSSUM",
+    habitat: "mossy live oaks and moonlit backyards across Acadiana",
+    jokes: [
+      { top: "PLAYING DEAD UNTIL FRIDAY", sub: "DON'T TOUCH MY TRASH" },
+      { top: "SCREAMING AT MY OWN TAIL", sub: "NORTH AMERICA'S ONLY MARSUPIAL" },
+      { top: "EAT TICKS, NOT HATE", sub: "LOUISIANA'S UNSUNG HERO" },
+      { top: "HANGING BY MY TAIL", sub: "JUST CHILLING IN ACADIANA" },
+      { top: "NOCTURNAL CHAOS GREMLIN", sub: "AND PROUD OF IT" }
+    ]
+  },
+  crawfish: {
+    name: "Louisiana Crawfish",
+    short: "LOUISIANA CRAWFISH",
+    habitat: "freshwater bayous and crawfish ponds across Acadiana",
+    jokes: [
+      { top: "PINCH ME, I'M IN LOUISIANA", sub: "CAJUN COUNTRY ROYALTY" },
+      { top: "KEEP CALM & SUCK THE HEAD", sub: "IT'S BOIL SEASON SOMEWHERE" },
+      { top: "DON'T BE SHELLFISH", sub: "PASS THE SEASONING" },
+      { top: "HOTTER THAN CAYENNE", sub: "FRESH OUT THE POT IN LAFAYETTE" },
+      { top: "MUD-BUG & PROUD", sub: "SOUTH LOUISIANA SOUL FOOD" },
+      { top: "PEEL, EAT, REPEAT", sub: "CARDIO FOR LOUISIANA FOLKS" }
+    ]
+  },
+  crab: {
+    name: "Bayou Blue Crab",
+    short: "BAYOU BLUE CRAB",
+    habitat: "brackish coastal bayous and tidal marshes",
+    jokes: [
+      { top: "FEELING A LITTLE CRABBY", sub: "UNTIL I GET BACK TO THE BAYOU" },
+      { top: "SIDEWAYS IS MY STRAIGHT LINE", sub: "COASTAL LOUISIANA VIBES" },
+      { top: "CHICKEN NECK CONNOISSEUR", sub: "LIVING LARGE ON THE PIER" },
+      { top: "HARD SHELL, SOFT SPOT", sub: "FOR LOUISIANA SEAFOOD NIGHT" },
+      { top: "CLAWS OUT, WORRIES OFF", sub: "SALTWATER & CYPRESS TREES" }
+    ]
+  },
+  redfish: {
+    name: "Redfish & Speckled Trout",
+    short: "LOUISIANA REDFISH",
+    habitat: "coastal bayous, oyster reefs, and marsh grass flats",
+    jokes: [
+      { top: "REELING IN THE GOOD TIMES", sub: "SPORTSMAN'S PARADISE" },
+      { top: "SPOT ON THE TAIL", sub: "FIGHT IN THE HEART" },
+      { top: "BORN TO CATCH REDFISH", sub: "FORCED TO GO TO WORK" },
+      { top: "TAILING IN THE SHALLOWS", sub: "SOUTH LOUISIANA GOLD" },
+      { top: "TIGHT LINES & HIGH TIDES", sub: "COASTAL LOUISIANA ANGLER" }
+    ]
+  },
+  turtle: {
+    name: "Bayou Turtle",
+    short: "LOUISIANA BAYOU TURTLE",
+    habitat: "sun-warmed cypress logs along quiet Louisiana bayous",
+    jokes: [
+      { top: "SHELL YEAH", sub: "I'M ON BAYOU TIME" },
+      { top: "NOT SLOW, JUST SCENIC", sub: "WAIT. WATCH. WANDER. & WONDER." },
+      { top: "INTROVERT IN A SHELL", sub: "WAKE ME UP WHEN IT'S SUNNY" },
+      { top: "SOLAR POWERED", sub: "CHARGING ON A CYPRESS LOG" },
+      { top: "PLOP GOES THE TURTLE", sub: "PEACE OUT, HUMANS" }
+    ]
+  },
+  owl: {
+    name: "Barred Owl",
+    short: "BAYOU BARRED OWL",
+    habitat: "moss-draped live oaks and cypress swamps",
+    jokes: [
+      { top: "WHO COOKS FOR YOU?", sub: "ASKING FOR A FRIEND IN THE SWAMP" },
+      { top: "NIGHT SHIFT SUPERVISOR", sub: "FUELED BY MOONLIGHT & COFFEE" },
+      { top: "I DON'T GIVE A HOOT", sub: "UNLESS IT'S GUMBO NIGHT" },
+      { top: "HEAD ON A SWIVEL", sub: "270 DEGREES OF BAYOU WISDOM" },
+      { top: "SPANISH MOSS & MOONBEAMS", sub: "WATCHING OVER THE BAYOU" }
+    ]
+  },
+  dragonfly: {
+    name: "Swamp Dragonfly",
+    short: "BAYOU DRAGONFLY",
+    habitat: "wildflower banks and sunlit marsh reeds",
+    jokes: [
+      { top: "WINGING IT", sub: "AND MAKING IT LOOK GOOD" },
+      { top: "MOSQUITO PATROL", sub: "DOING THE LORD'S WORK IN LOUISIANA" },
+      { top: "EATING 100 MOSQUITOES A DAY", sub: "YOU'RE WELCOME, LOUISIANA" },
+      { top: "BAYOU HELICOPTER", sub: "HOVERING OVER THE LILY PADS" },
+      { top: "TINY DRAGON OF THE BAYOU", sub: "BREATHING PURE SUNSHINE" }
+    ]
+  },
+  frog: {
+    name: "Bayou Tree Frog & Bullfrog",
+    short: "LOUISIANA TREE FROG",
+    habitat: "palmetto leaves and moonlit bayou banks",
+    jokes: [
+      { top: "UN-FROG-GETTABLE", sub: "STRAIGHT OUTTA THE BAYOU" },
+      { top: "HOPPY PLACE", sub: "WHERE THE CYPRESS TREES GROW" },
+      { top: "IT'S EASY BEING GREEN", sub: "IN A LOUISIANA PALMETTO" },
+      { top: "SWAMP TENOR", sub: "FREE CONCERTS EVERY RAINY NIGHT" },
+      { top: "KEEP CALM & HOP ON", sub: "WAIT. WATCH. WANDER. & WONDER." }
+    ]
+  },
+  raccoon: {
+    name: "Bayou Raccoon",
+    short: "BAYOU RACCOON",
+    habitat: "wooded bayou trails across South Louisiana",
+    jokes: [
+      { top: "LOCAL SNACK INSPECTOR", sub: "OUT AFTER DARK IN ACADIANA" },
+      { top: "MASK ON BEFORE IT WAS COOL", sub: "BAYOU TRASH PANDA" },
+      { top: "TINY HANDS, BIG APPETITE", sub: "GOT ANY BOUDIN?" },
+      { top: "OUTLAW OF THE LIVE OAKS", sub: "WANTED FOR COOKIE THEFT" },
+      { top: "WASHING MY HANDS", sub: "AND MY SNACKS IN THE BAYOU" }
+    ]
+  },
+  general: {
+    name: "Louisiana Bayou Wildlife",
+    short: "BAYOU WONDER",
+    habitat: "the scenic bayous, marshes, and cypress swamps of Acadiana",
+    jokes: [
+      { top: "WAIT. WATCH. WANDER. & WONDER.", sub: "SOUTH LOUISIANA WILDLIFE" },
+      { top: "I'D RATHER BE IN THE BAYOU", sub: "WHERE THE WILD THINGS WANDER" },
+      { top: "FUELED BY COFFEE & BAYOU BREEZES", sub: "ACADIANA OUTDOOR LIFE" },
+      { top: "SLOW DOWN TO BAYOU SPEED", sub: "NATURE DOESN'T HURRY" },
+      { top: "SWAMP HAIR, DON'T CARE", sub: "EXPLORING SOUTH LOUISIANA" },
+      { top: "MY THERAPIST HAS FEATHERS & SCALES", sub: "SOUTH LOUISIANA REFUGE LIFE" },
+      { top: "GOOD VIBES & HIGH TIDES", sub: "LOUISIANA MARSH CREW" },
+      { top: "NOT LOST, JUST WANDERING", sub: "DOWN A LOUISIANA BAYOU" }
+    ]
+  }
+};
+
+const PRESETS = {
+  shirt_full:   {
+    name: "Unisex T-Shirt — Full Front",
+    slug: "Unisex-TShirt-FullFront",
+    placement: "Front Print Area (Center Chest)",
+    w: 4500, h: 5400, inches: '15"×18"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (DTG Apparel)",
+    printifyTip: "Center inside chest safe zone; transparent alpha lets shirt fabric show around the design.",
+    descBlur: "Printed on a soft, breathable unisex cotton tee that wears comfortably from weekend marsh walks to everyday errands."
+  },
+  hoodie_front: {
+    name: "Hoodie / Crewneck — Large Front",
+    slug: "Hoodie-Crewneck-Front",
+    placement: "Front Print Area (Above Pocket)",
+    w: 4200, h: 4800, inches: '14"×16"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (DTG Fleece)",
+    printifyTip: "Align slightly above pocket seam; transparent background avoids boxy ink edges.",
+    descBlur: "Cozy heavyweight fleece pullover built for crisp mornings on the water, campfires, and cool Louisiana evenings."
+  },
+  poster_12x16: {
+    name: "Fine Art Poster (12\"×16\" Vertical)",
+    slug: "Poster-12x16-Vertical",
+    placement: "Full Poster Canvas (Bleed-Ready)",
+    w: 3600, h: 4800, inches: '12"×16"', inPack: true,
+    defaultBg: "cream",
+    bgLabel: "Warm Archival Cream (#F6F1E7)",
+    printifyTip: "Select Matte or Fine Art Paper; design fills full bleed edges cleanly.",
+    descBlur: "Museum-grade archival matte art print that brings authentic South Louisiana wildlife straight into your home or office."
+  },
+  poster_16x12: {
+    name: "Fine Art Poster (16\"×12\" Landscape)",
+    slug: "Poster-16x12-Landscape",
+    placement: "Full Poster Canvas (Bleed-Ready)",
+    w: 4800, h: 3600, inches: '16"×12"', inPack: false,
+    defaultBg: "cream",
+    bgLabel: "Warm Archival Cream (#F6F1E7)",
+    printifyTip: "Select Landscape 16×12 orientation in Printify and verify edge-to-edge coverage.",
+    descBlur: "Wide-format archival matte fine art print showcasing the peaceful beauty of Louisiana's wetlands."
+  },
+  mug_11:       {
+    name: "11 oz Ceramic Mug Wrap",
+    slug: "11oz-Ceramic-Mug",
+    placement: "Full Mug Wrap (Handle-to-Handle)",
+    w: 2550, h: 1050, inches: '8.5"×3.5"', inPack: true,
+    defaultBg: "white",
+    bgLabel: "Pure White (#FFFFFF) Ceramic Base",
+    printifyTip: "Use glossy white ceramic mug preset; keep subject centered away from handle margins.",
+    descBlur: "11 oz glossy white ceramic coffee mug with vibrant wraparound artwork—microwave and dishwasher safe for daily morning brews."
+  },
+  tote_bag:     {
+    name: "Canvas Tote Bag (12\"×12\")",
+    slug: "Canvas-Tote-Bag",
+    placement: "Front / Back Bag Panel",
+    w: 3600, h: 3600, inches: '12"×12"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (Natural/Black Canvas)",
+    printifyTip: "Works on Natural and Black cotton totes with transparent alpha background.",
+    descBlur: "Durable everyday cotton canvas tote bag sized for farmers markets, sketchbooks, library runs, and weekend gear."
+  },
+  sticker_4x4:  {
+    name: "Die-Cut Sticker / Magnet (4\"×4\")",
+    slug: "Sticker-Magnet-4x4",
+    placement: "Full Sticker / Magnet Area",
+    w: 1200, h: 1200, inches: '4"×4"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (Auto Die-Cut Contour)",
+    printifyTip: "Choose Kiss-Cut or Die-Cut Glossy/Matte; Printify auto-cuts around the outer contour.",
+    descBlur: "Weather-resistant vinyl sticker or magnet made for coolers, tackle boxes, water bottles, laptops, and trucks."
+  },
+  trucker_cap:  {
+    name: "Trucker Cap Front",
+    slug: "Trucker-Cap-Front",
+    placement: "Foam Front Panel",
+    w: 1650, h: 750, inches: '5.5"×2.5"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (Cap Front)",
+    printifyTip: "Keep emblem centered inside the curved front panel safe zone.",
+    descBlur: "Classic breathable mesh-back trucker cap built for sunny days fishing, paddling, and exploring the bayou."
+  },
+  dad_cap:      {
+    name: "Classic Dad Cap / Left Chest",
+    slug: "Dad-Cap-Or-LeftChest",
+    placement: "Cap Front or Left Chest Pocket",
+    w: 1200, h: 675, inches: '4"×2.25"', inPack: true,
+    defaultBg: "transparent",
+    bgLabel: "Transparent PNG (Small Emblem)",
+    printifyTip: "Best for compact badge/emblem placements.",
+    descBlur: "Relaxed low-profile cap with crisp wildlife emblem detail for effortless outdoor style."
+  }
+};
+
+const DESIGN_LABELS = {
+  clean_art: "Clean Print Only",
+  apex_crest: "Apex Bayou Crest",
+  neon_synth: "Bayou Outrun Glow",
+  grunge_wanted: "Swamp Outlaw Wanted",
+  tactical_patch: "Acadiana Expedition Patch",
+  funny_tee: "Bold Quote Merch",
+  vintage_badge: "Bayou Emblem Badge",
+  diecut_sticker: "Die-Cut Sticker Border"
+};
+
+const state = {
+  items: [],
+  activeIndex: -1,
+  designStyle: "clean_art",
+  jokeIdx: 0,
+  lastCleanCanvas: null,
+  lastPreset: null,
+  lastResolvedBg: "transparent",
+  lastFilename: "",
+  showingOriginal: false
+};
+
+const el = id => document.getElementById(id);
+
+function log(msg) {
+  const box = el("logBox");
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  box.innerHTML += `<div>[${time}] ${msg}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function detectAnimalKeyFromText(rawText) {
+  const t = (rawText || "").toLowerCase();
+  if (t.includes("mallard") || t.includes("greenhead")) return "mallard";
+  if (t.includes("wood duck") || t.includes("woodduck")) return "wood_duck";
+  if (t.includes("teal")) return "teal_duck";
+  if (t.includes("whistling")) return "whistling_duck";
+  if (t.includes("duck")) return "mallard";
+  if (t.includes("snow goose") || t.includes("specklebelly") || t.includes("speck")) return "snow_goose";
+  if (t.includes("goose") || t.includes("geese") || t.includes("honk")) return "canada_goose";
+  if (t.includes("gator") || t.includes("alligator") || t.includes("croc")) return "gator";
+  if (t.includes("egret")) return "egret";
+  if (t.includes("heron")) return "blue_heron";
+  if (t.includes("spoonbill")) return "spoonbill";
+  if (t.includes("gallinule")) return "gallinule";
+  if (t.includes("limpkin")) return "limpkin";
+  if (t.includes("pelican")) return "pelican";
+  if (t.includes("osprey") || t.includes("eagle") || t.includes("hawk")) return "osprey";
+  if (t.includes("deer") || t.includes("buck") || t.includes("doe") || t.includes("fawn")) return "deer";
+  if (t.includes("bear")) return "black_bear";
+  if (t.includes("otter")) return "otter";
+  if (t.includes("nutria")) return "nutria";
+  if (t.includes("squirrel")) return "squirrel";
+  if (t.includes("armadillo")) return "armadillo";
+  if (t.includes("opossum") || t.includes("possum")) return "opossum";
+  if (t.includes("redfish") || t.includes("trout") || t.includes("bass") || t.includes("fish")) return "redfish";
+  if (t.includes("crawfish") || t.includes("crayfish")) return "crawfish";
+  if (t.includes("crab")) return "crab";
+  if (t.includes("turtle") || t.includes("tortoise")) return "turtle";
+  if (t.includes("owl")) return "owl";
+  if (t.includes("dragonfly")) return "dragonfly";
+  if (t.includes("frog") || t.includes("toad")) return "frog";
+  if (t.includes("raccoon")) return "raccoon";
+  return "general";
+}
+
+function getResolvedAnimal() {
+  const sel = el("animalSelect").value;
+  if (sel !== "auto") return ANIMAL_DATA[sel];
+  const fileText = state.activeIndex >= 0 ? state.items[state.activeIndex].file.name : "";
+  const titleText = el("titleText").value;
+  return ANIMAL_DATA[detectAnimalKeyFromText(fileText + " " + titleText)];
+}
+
+state.jokeDecks = {};
+function generateNextJoke(applyToCanvas) {
+  const sel = el("animalSelect").value;
+  const key = sel !== "auto" ? sel : detectAnimalKeyFromText(
+    (state.activeIndex >= 0 ? state.items[state.activeIndex].file.name : "") + " " + el("titleText").value
+  );
+  const animal = ANIMAL_DATA[key] || ANIMAL_DATA.general;
+  if (!state.jokeDecks[key] || state.jokeDecks[key].length === 0) {
+    const indices = animal.jokes.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    state.jokeDecks[key] = indices;
+  }
+  const nextIdx = state.jokeDecks[key].pop();
+  const joke = animal.jokes[nextIdx];
+  el("titleText").value = joke.top;
+  el("subText").value = joke.sub;
+  el("descTone").value = "funny";
+
+  if (applyToCanvas) {
+    state.designStyle = "funny_tee";
+    document.querySelectorAll(".design-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.design === "funny_tee");
+    });
+  }
+  generateAutoListingCopy();
+  processActiveImage();
+  log(`Generated ${animal.name} joke: "${joke.top} / ${joke.sub}"`);
+}
+
+function generateAutoListingCopy() {
+  const animal = getResolvedAnimal();
+  const preset = state.lastPreset || PRESETS.shirt_full;
+  const tone = el("descTone").value;
+  const topLine = (el("titleText").value || animal.short).trim();
+  const subLine = (el("subText").value || "Wait. Watch. Wander. & Wonder.").trim();
+  const isJoke = tone === "funny" || state.designStyle === "funny_tee";
+
+  const titleCase = str => str.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  const cleanHeading = titleCase(topLine);
+
+  let productTitle = "";
+  let desc = "";
+
+  if (isJoke) {
+    productTitle = `${cleanHeading} — Funny ${animal.name} ${preset.name.split("—")[0].trim()} | Bayou Wonder`;
+    desc = [
+      `"${topLine}" — ${subLine}`,
+      ``,
+      `Bring a smile to any Louisiana wildlife lover with this original Bayou Wonder design featuring the ${animal.name}. ${preset.descBlur}`,
+      ``,
+      `• Authentic South Louisiana Wildlife Art & Humor`,
+      `• High-Resolution 300 DPI Archival Print Quality`,
+      `• Designed in Lafayette, Louisiana — Wait. Watch. Wander. & Wonder.`,
+      `• Great gift for nature lovers, anglers, birdwatchers, and Cajun country fans`
+    ].join("\n");
+  } else {
+    productTitle = `${animal.name} Fine Wildlife Art — ${preset.name.split("—")[0].trim()} | Bayou Wonder`;
+    desc = [
+      `Celebrate the quiet beauty of ${animal.habitat} with "${cleanHeading}" from Bayou Wonder.`,
+      ``,
+      `${preset.descBlur} Every piece reflects our slow-down outdoor philosophy: Wait. Watch. Wander. & Wonder.`,
+      ``,
+      `• Original Louisiana Wildlife Study & Photography`,
+      `• Crisp 300 DPI Print-Ready Detail`,
+      `• Created in Acadiana, South Louisiana`,
+      `• Thoughtful gift for wildlife photographers, wetland explorers, and nature enthusiasts`
+    ].join("\n");
+  }
+
+  const tags = [
+    "Bayou Wonder",
+    "Bayou Wonder",
+    animal.name,
+    "Louisiana Wildlife",
+    "Acadiana Art",
+    "South Louisiana",
+    isJoke ? "Funny Animal Gift" : "Fine Wildlife Art",
+    "Nature Lover Gift"
+  ].join(", ");
+
+  el("listingTitleBox").value = productTitle;
+  el("listingDescBox").value = desc;
+  el("listingTagsBox").value = tags;
+}
+
+function resolveBgMode(preset, overrideBgMode) {
+  const selected = overrideBgMode || el("bgMode").value;
+  if (selected === "smart_product") return preset.defaultBg || "transparent";
+  return selected;
+}
+
+function describeBgMode(mode, preset) {
+  if (el("bgMode").value === "smart_product") return preset.bgLabel;
+  const map = {
+    transparent: "Transparent PNG (Forced)",
+    cream: "Natural Warm Cream (#F6F1E7)",
+    white: "Pure White (#FFFFFF)",
+    black: "Rich Bayou Dark (#0E1714)"
+  };
+  return map[mode] || mode;
+}
+
+function buildUploadChecklistText(item, preset, filename, resolvedBg) {
+  const bgText = resolvedBg === "transparent"
+    ? "Transparent PNG (Alpha preserved — do NOT add white box in Printify)"
+    : `${describeBgMode(resolvedBg, preset)} (Full canvas fill)`;
+
+  return [
+    `PRINTIFY UPLOAD & LISTING CHECKLIST — BAYOU WONDER`,
+    `====================================================================`,
+    `1. Design Style     : ${DESIGN_LABELS[state.designStyle]}`,
+    `2. Product Template : ${preset.name} (${preset.inches})`,
+    `3. Printify File    : ${filename}`,
+    `4. Exact Dimensions : ${preset.w} × ${preset.h} px @ 300 DPI`,
+    `5. Print Placement  : ${preset.placement}`,
+    `6. Background Setup : ${bgText}`,
+    `7. Provider Tip     : ${preset.printifyTip}`,
+    ``,
+    `SHOPIFY / PRINTIFY LISTING COPY:`,
+    `Title: ${el("listingTitleBox").value}`,
+    `Tags : ${el("listingTagsBox").value}`,
+    ``,
+    el("listingDescBox").value
+  ].join("\n");
+}
+
+function copyChecklistForPreset(preset, customFilename) {
+  if (state.activeIndex < 0) return;
+  const item = state.items[state.activeIndex];
+  const baseName = item.file.name.replace(/\.[^.]+$/, "");
+  const fname = customFilename || `${baseName}__${state.designStyle}__${preset.slug}_${preset.w}x${preset.h}_300DPI.png`;
+  const resolvedBg = resolveBgMode(preset);
+  navigator.clipboard.writeText(buildUploadChecklistText(item, preset, fname, resolvedBg));
+  log(`Copied Printify checklist & product description for [${preset.name}].`);
+}
+
+// --- PNG 300 DPI pHYs Chunk Injector ---
+const crcTable = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[n] = c;
+  }
+  return table;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function inject300DpiPngBytes(arrayBuffer) {
+  const src = new Uint8Array(arrayBuffer);
+  const ppm = 11811;
+  const physChunk = new Uint8Array(21);
+  const dv = new DataView(physChunk.buffer);
+  dv.setUint32(0, 9);
+  physChunk.set([112, 72, 89, 115], 4);
+  dv.setUint32(8, ppm);
+  dv.setUint32(12, ppm);
+  physChunk[16] = 1;
+  dv.setUint32(17, crc32(physChunk.subarray(4, 17)));
+
+  const insertPos = 33;
+  const out = new Uint8Array(src.length + physChunk.length);
+  out.set(src.subarray(0, insertPos), 0);
+  out.set(physChunk, insertPos);
+  out.set(src.subarray(insertPos), insertPos + physChunk.length);
+  return out;
+}
+
+function buildZipBlob(files) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const file of files) {
+    const nameBytes = encoder.encode(file.name);
+    const data = file.data;
+    const crc = crc32(data);
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const ldv = new DataView(localHeader.buffer);
+    ldv.setUint32(0, 0x04034b50, true);
+    ldv.setUint16(4, 20, true);
+    ldv.setUint32(14, crc, true);
+    ldv.setUint32(18, data.length, true);
+    ldv.setUint32(22, data.length, true);
+    ldv.setUint16(26, nameBytes.length, true);
+    localHeader.set(nameBytes, 30);
+    localParts.push(localHeader, data);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cdv = new DataView(centralHeader.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, data.length, true);
+    cdv.setUint32(24, data.length, true);
+    cdv.setUint16(28, nameBytes.length, true);
+    cdv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+    centralParts.push(centralHeader);
+    offset += localHeader.length + data.length;
+  }
+
+  const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(8, files.length, true);
+  edv.setUint16(10, files.length, true);
+  edv.setUint32(12, centralSize, true);
+  edv.setUint32(16, offset, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+}
+
+function chooseBestPreset(w, h) {
+  const aspect = w / h;
+  const mp = (w * h) / 1e6;
+  if (aspect > 1.8) return "mug_11";
+  if (aspect >= 1.2) return mp >= 3.5 ? "poster_16x12" : "mug_11";
+  if (aspect >= 0.9 && aspect <= 1.1) return mp >= 4.0 ? "tote_bag" : "sticker_4x4";
+  return mp >= 3.0 ? "shirt_full" : "poster_12x16";
+}
+
+function autoTrimCanvas(sourceCanvas) {
+  const w = sourceCanvas.width, h = sourceCanvas.height;
+  const ctx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+  const imgData = ctx.getImageData(0, 0, w, h).data;
+  const bg = [imgData[0], imgData[1], imgData[2], imgData[3]];
+  const tol = 18;
+
+  const isBg = (x, y) => {
+    const i = (y * w + x) * 4;
+    if (bg[3] < 10 && imgData[i+3] < 10) return true;
+    return Math.abs(imgData[i] - bg[0]) <= tol &&
+           Math.abs(imgData[i+1] - bg[1]) <= tol &&
+           Math.abs(imgData[i+2] - bg[2]) <= tol &&
+           Math.abs(imgData[i+3] - bg[3]) <= tol;
+  };
+
+  let top = 0, bottom = h - 1, left = 0, right = w - 1;
+  while (top < bottom) {
+    let ok = true;
+    for (let x = 0; x < w; x += 2) { if (!isBg(x, top)) { ok = false; break; } }
+    if (!ok) break;
+    top++;
+  }
+  while (bottom > top) {
+    let ok = true;
+    for (let x = 0; x < w; x += 2) { if (!isBg(x, bottom)) { ok = false; break; } }
+    if (!ok) break;
+    bottom--;
+  }
+  while (left < right) {
+    let ok = true;
+    for (let y = top; y <= bottom; y += 2) { if (!isBg(left, y)) { ok = false; break; } }
+    if (!ok) break;
+    left++;
+  }
+  while (right > left) {
+    let ok = true;
+    for (let y = top; y <= bottom; y += 2) { if (!isBg(right, y)) { ok = false; break; } }
+    if (!ok) break;
+    right--;
+  }
+
+  const cw = right - left + 1;
+  const ch = bottom - top + 1;
+  if (cw < w * 0.25 || ch < h * 0.25 || (cw === w && ch === h)) return sourceCanvas;
+
+  const trimmed = document.createElement("canvas");
+  trimmed.width = cw;
+  trimmed.height = ch;
+  trimmed.getContext("2d").drawImage(sourceCanvas, left, top, cw, ch, 0, 0, cw, ch);
+  return trimmed;
+}
+
+function knockoutLightPaper(canvas) {
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const cornerR = d[0], cornerG = d[1], cornerB = d[2];
+  for (let i = 0; i < d.length; i += 4) {
+    const dist = Math.hypot(d[i] - cornerR, d[i+1] - cornerG, d[i+2] - cornerB);
+    if (dist < 26) d[i+3] = 0;
+    else if (dist < 42) d[i+3] = Math.round(((dist - 26) / 16) * d[i+3]);
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas;
+}
+
+function cleanAndBalance(canvas) {
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+
+  const copy = new Uint8ClampedArray(d);
+  const thresh = 20;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const idx = (y * w + x) * 4;
+      for (let c = 0; c < 3; c++) {
+        let sum = 0, count = 0;
+        const center = copy[idx + c];
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const val = copy[((y + dy) * w + (x + dx)) * 4 + c];
+            if (Math.abs(val - center) < thresh) { sum += val; count++; }
+          }
+        }
+        d[idx + c] = count > 0 ? (sum / count) : center;
+      }
+    }
+  }
+
+  let minL = 255, maxL = 0;
+  for (let i = 0; i < d.length; i += 16) {
+    if (d[i+3] < 20) continue;
+    const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+    if (lum < minL) minL = lum;
+    if (lum > maxL) maxL = lum;
+  }
+  if (maxL - minL > 40 && (minL > 12 || maxL < 242)) {
+    const low = Math.max(0, minL - 4);
+    const high = Math.min(255, maxL + 4);
+    const scale = 255 / (high - low);
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i+3] < 5) continue;
+      d[i]   = Math.min(255, Math.max(0, (d[i]   - low) * scale));
+      d[i+1] = Math.min(255, Math.max(0, (d[i+1] - low) * scale));
+      d[i+2] = Math.min(255, Math.max(0, (d[i+2] - low) * scale));
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return canvas;
+}
+
+function multiPassScale(srcCanvas, targetW, targetH) {
+  let cur = srcCanvas;
+  while (cur.width * 1.65 < targetW || cur.height * 1.65 < targetH) {
+    const nextW = Math.min(targetW, Math.round(cur.width * 1.5));
+    const nextH = Math.min(targetH, Math.round(cur.height * 1.5));
+    const step = document.createElement("canvas");
+    step.width = nextW;
+    step.height = nextH;
+    const sctx = step.getContext("2d");
+    sctx.imageSmoothingEnabled = true;
+    sctx.imageSmoothingQuality = "high";
+    sctx.drawImage(cur, 0, 0, nextW, nextH);
+    cur = step;
+  }
+  const finalC = document.createElement("canvas");
+  finalC.width = targetW;
+  finalC.height = targetH;
+  const fctx = finalC.getContext("2d");
+  fctx.imageSmoothingEnabled = true;
+  fctx.imageSmoothingQuality = "high";
+  fctx.drawImage(cur, 0, 0, targetW, targetH);
+  return finalC;
+}
+
+function applyUnsharpMask(canvas, amount) {
+  if (amount <= 0.01) return canvas;
+  const w = canvas.width, h = canvas.height;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const orig = ctx.getImageData(0, 0, w, h);
+
+  const blurC = document.createElement("canvas");
+  blurC.width = w;
+  blurC.height = h;
+  const bctx = blurC.getContext("2d");
+  bctx.filter = "blur(1.4px)";
+  bctx.drawImage(canvas, 0, 0);
+  const blurred = bctx.getImageData(0, 0, w, h).data;
+
+  const d = orig.data;
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i+3] < 10) continue;
+    for (let c = 0; c < 3; c++) {
+      const diff = d[i + c] - blurred[i + c];
+      if (Math.abs(diff) > 3) d[i + c] = Math.min(255, Math.max(0, d[i + c] + diff * amount));
+    }
+  }
+  ctx.putImageData(orig, 0, 0);
+  return canvas;
+}
+
+function sampleDominantColorsFromImage(img) {
+  const c = document.createElement("canvas");
+  c.width = 80;
+  c.height = 80;
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img, 0, 0, 80, 80);
+  const d = ctx.getImageData(0, 0, 80, 80).data;
+
+  let darkR = 21, darkG = 56, darkB = 46, lowestLum = 999;
+  let warmR = 217, warmG = 119, warmB = 6, bestSat = -1;
+
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i+3] < 180) continue;
+    const r = d[i], g = d[i+1], b = d[i+2];
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+    const sat = maxC - minC;
+    if (lum > 22 && lum < 95 && lum < lowestLum) {
+      lowestLum = lum;
+      darkR = r; darkG = g; darkB = b;
+    }
+    if (lum > 75 && lum < 215 && sat > bestSat) {
+      bestSat = sat;
+      warmR = r; warmG = g; warmB = b;
+    }
+  }
+  const toHex = (r, g, b) => "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
+  el("primaryColor").value = toHex(darkR, darkG, darkB);
+  el("accentColor").value = toHex(warmR, warmG, warmB);
+}
+
+function drawCurvedText(ctx, text, centerX, centerY, radius, startAngle, endAngle) {
+  if (!text) return;
+  const chars = text.split("");
+  const step = (endAngle - startAngle) / Math.max(1, chars.length - 1);
+  chars.forEach((ch, idx) => {
+    const angle = chars.length === 1 ? (startAngle + endAngle) / 2 : startAngle + idx * step;
+    ctx.save();
+    ctx.translate(centerX + Math.cos(angle) * radius, centerY + Math.sin(angle) * radius);
+    ctx.rotate(angle + Math.PI / 2);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  });
+}
+
+function applyDistressGrit(ctx, width, height, intensity = 0.22) {
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  const count = Math.round((width * height) / 1400 * intensity);
+  for (let i = 0; i < count; i++) {
+    const x = Math.random() * width;
+    const y = Math.random() * height;
+    const r = 1 + Math.random() * (width * 0.0024);
+    ctx.fillStyle = `rgba(0,0,0,${0.35 + Math.random() * 0.55})`;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r, r * (0.4 + Math.random() * 0.8), Math.random() * Math.PI, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawOutlinedText(ctx, text, x, y, fill, stroke) {
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = stroke;
+  ctx.lineWidth = Math.max(8, Math.round(ctx.canvas.width * 0.008));
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = fill;
+  ctx.fillText(text, x, y);
+  ctx.restore();
+}
+
+// --- Render Master Canvas With Active Merch Design ---
+function renderPresetMaster(img, preset, overrideBgMode) {
+  let work = document.createElement("canvas");
+  work.width = img.naturalWidth;
+  work.height = img.naturalHeight;
+  work.getContext("2d").drawImage(img, 0, 0);
+
+  if (el("optTrim").checked) work = autoTrimCanvas(work);
+  if (el("optKnockout").checked) work = knockoutLightPaper(work);
+  if (el("optRepair").checked) work = cleanAndBalance(work);
+
+  const master = document.createElement("canvas");
+  master.width = preset.w;
+  master.height = preset.h;
+  const mctx = master.getContext("2d");
+
+  const resolvedBg = resolveBgMode(preset, overrideBgMode);
+  if (resolvedBg !== "transparent") {
+    let fill = "#ffffff";
+    if (resolvedBg === "cream") fill = "#f6f1e7";
+    if (resolvedBg === "black") fill = "#0e1714";
+    mctx.fillStyle = fill;
+    mctx.fillRect(0, 0, preset.w, preset.h);
+  }
+
+  const style = state.designStyle;
+  const primary = el("primaryColor").value;
+  const accent = el("accentColor").value;
+  const title = (el("titleText").value || "LOUISIANA WILDLIFE").toUpperCase().trim();
+  const sub = (el("subText").value || "BAYOU WONDER • WAIT. WATCH. WANDER. & WONDER.").toUpperCase().trim();
+  const userSharp = el("optRepair").checked ? (Number(el("sharpSlider").value) / 100) : 0;
+
+  const prepArt = (tw, th) => {
+    const up = multiPassScale(work, tw, th);
+    const ratio = Math.max(tw / work.width, th / work.height);
+    const clamp = ratio > 3.5 ? 0.45 : (ratio > 2.0 ? 0.75 : 1.0);
+    if (userSharp > 0.01) applyUnsharpMask(up, userSharp * 1.15 * clamp);
+    return up;
+  };
+
+  if (style === "clean_art") {
+    const availW = Math.round(preset.w * 0.94);
+    const availH = Math.round(preset.h * 0.94);
+    const s = Math.min(availW / work.width, availH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+    mctx.drawImage(up, Math.round((preset.w - dw) / 2), Math.round((preset.h - dh) / 2));
+  }
+  else if (style === "apex_crest") {
+    const cx = preset.w / 2, cy = preset.h / 2;
+    const minDim = Math.min(preset.w, preset.h);
+    const shieldW = minDim * 0.82;
+    const shieldH = minDim * 0.88;
+    const topY = cy - shieldH * 0.48;
+
+    // Draw bold heraldic shield path
+    const traceShield = (wScale = 1, hScale = 1) => {
+      const sw = shieldW * wScale;
+      const sh = shieldH * hScale;
+      const sy = cy - sh * 0.48;
+      mctx.beginPath();
+      mctx.moveTo(cx - sw * 0.46, sy + sh * 0.08);
+      mctx.quadraticCurveTo(cx, sy - sh * 0.04, cx + sw * 0.46, sy + sh * 0.08);
+      mctx.lineTo(cx + sw * 0.48, sy + sh * 0.54);
+      mctx.quadraticCurveTo(cx + sw * 0.42, sy + sh * 0.84, cx, sy + sh);
+      mctx.quadraticCurveTo(cx - sw * 0.42, sy + sh * 0.84, cx - sw * 0.48, sy + sh * 0.54);
+      mctx.closePath();
+    };
+
+    // Sunburst rays behind shield
+    mctx.save();
+    const rays = 18;
+    for (let i = 0; i < rays; i++) {
+      if (i % 2 !== 0) continue;
+      const a1 = (i / rays) * Math.PI * 2;
+      const a2 = ((i + 0.65) / rays) * Math.PI * 2;
+      mctx.beginPath();
+      mctx.moveTo(cx, cy);
+      mctx.arc(cx, cy, minDim * 0.47, a1, a2);
+      mctx.closePath();
+      mctx.fillStyle = accent;
+      mctx.globalAlpha = 0.28;
+      mctx.fill();
+    }
+    mctx.restore();
+
+    // Outer dark armor shield
+    mctx.save();
+    traceShield(1.0, 1.0);
+    mctx.fillStyle = "#0e1513";
+    mctx.fill();
+    mctx.lineWidth = Math.max(10, minDim * 0.018);
+    mctx.strokeStyle = accent;
+    mctx.stroke();
+
+    // Clip wildlife art inside inner shield
+    mctx.save();
+    traceShield(0.89, 0.89);
+    mctx.clip();
+    const s = Math.max(shieldW / work.width, shieldH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+    mctx.drawImage(up, Math.round(cx - dw / 2), Math.round(cy - dh / 2));
+
+    // Dark bottom gradient inside shield so typography pops
+    const grad = mctx.createLinearGradient(0, cy + shieldH * 0.05, 0, topY + shieldH);
+    grad.addColorStop(0, "rgba(10, 16, 14, 0)");
+    grad.addColorStop(0.55, "rgba(10, 16, 14, 0.84)");
+    grad.addColorStop(1, "rgba(10, 16, 14, 0.96)");
+    mctx.fillStyle = grad;
+    mctx.fillRect(cx - shieldW / 2, topY, shieldW, shieldH);
+    mctx.restore();
+
+    // Inner metallic trim
+    traceShield(0.89, 0.89);
+    mctx.lineWidth = Math.max(5, minDim * 0.007);
+    mctx.strokeStyle = "#f7f2e8";
+    mctx.stroke();
+
+    // Bold ribbon banner across lower shield
+    const bannerY = cy + shieldH * 0.22;
+    const bannerH = shieldH * 0.13;
+    mctx.fillStyle = primary;
+    mctx.fillRect(cx - shieldW * 0.44, bannerY - bannerH / 2, shieldW * 0.88, bannerH);
+    mctx.strokeStyle = accent;
+    mctx.lineWidth = Math.max(4, minDim * 0.006);
+    mctx.strokeRect(cx - shieldW * 0.44, bannerY - bannerH / 2, shieldW * 0.88, bannerH);
+
+    const fontSize = Math.min(Math.round(bannerH * 0.56), Math.round((shieldW * 0.82) / Math.max(8, title.length * 0.56)));
+    mctx.font = `900 ${fontSize}px Impact, "Arial Black", sans-serif`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    mctx.fillStyle = "#faf6ee";
+    mctx.fillText(title.slice(0, 24), cx, bannerY);
+
+    mctx.font = `800 ${Math.round(bannerH * 0.28)}px -apple-system, sans-serif`;
+    mctx.fillStyle = accent;
+    mctx.fillText(sub.slice(0, 30), cx, bannerY + bannerH * 0.88);
+    mctx.restore();
+
+    applyDistressGrit(mctx, preset.w, preset.h, 0.18);
+  }
+  else if (style === "neon_synth") {
+    const cx = preset.w / 2, cy = preset.h * 0.46;
+    const minDim = Math.min(preset.w, preset.h);
+    const sunR = minDim * 0.37;
+
+    // Retro 80s Outrun Sunset Circle with horizontal slice bars
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(cx, cy, sunR, 0, Math.PI * 2);
+    mctx.clip();
+
+    const sunGrad = mctx.createLinearGradient(0, cy - sunR, 0, cy + sunR);
+    sunGrad.addColorStop(0, "#f59e0b");
+    sunGrad.addColorStop(0.5, "#ec4899");
+    sunGrad.addColorStop(1, "#6366f1");
+    mctx.fillStyle = sunGrad;
+    mctx.fillRect(cx - sunR, cy - sunR, sunR * 2, sunR * 2);
+
+    // Cut horizontal retro stripes in bottom half of sun
+    mctx.globalCompositeOperation = "destination-out";
+    for (let i = 0; i < 6; i++) {
+      const yPos = cy + sunR * (0.12 + i * 0.14);
+      const barH = sunR * (0.018 + i * 0.008);
+      mctx.fillRect(cx - sunR, yPos, sunR * 2, barH);
+    }
+    mctx.restore();
+
+    // Glowing cyan/gold outer ring
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(cx, cy, sunR * 1.04, 0, Math.PI * 2);
+    mctx.strokeStyle = "#38bdf8";
+    mctx.lineWidth = Math.max(6, minDim * 0.01);
+    mctx.shadowColor = "#38bdf8";
+    mctx.shadowBlur = Math.round(minDim * 0.03);
+    mctx.stroke();
+    mctx.restore();
+
+    // Wildlife subject centered & overlapping sun
+    const artW = Math.round(minDim * 0.72);
+    const artH = Math.round(minDim * 0.72);
+    const s = Math.min(artW / work.width, artH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const dx = Math.round(cx - dw / 2);
+    const dy = Math.round(cy - dh / 2);
+    const up = prepArt(dw, dh);
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.roundRect(dx, dy, dw, dh, Math.round(minDim * 0.035));
+    mctx.clip();
+    mctx.drawImage(up, dx, dy);
+    mctx.restore();
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.roundRect(dx, dy, dw, dh, Math.round(minDim * 0.035));
+    mctx.strokeStyle = "#f43f5e";
+    mctx.lineWidth = Math.max(6, minDim * 0.009);
+    mctx.shadowColor = "#f43f5e";
+    mctx.shadowBlur = Math.round(minDim * 0.025);
+    mctx.stroke();
+    mctx.restore();
+
+    // Chrome/Neon bold typography below
+    const titleY = cy + sunR + minDim * 0.085;
+    const tSize = Math.min(Math.round(minDim * 0.068), Math.round((preset.w * 0.88) / Math.max(8, title.length * 0.55)));
+    mctx.font = `900 italic ${tSize}px Impact, "Arial Black", sans-serif`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    drawOutlinedText(mctx, title.slice(0, 26), cx, titleY, "#38bdf8", "#090d16");
+
+    const sSize = Math.round(minDim * 0.028);
+    mctx.font = `800 ${sSize}px -apple-system, sans-serif`;
+    drawOutlinedText(mctx, sub.slice(0, 36), cx, titleY + tSize * 0.85, "#fbbf24", "#090d16");
+  }
+  else if (style === "grunge_wanted") {
+    const pad = Math.round(Math.min(preset.w, preset.h) * 0.055);
+    const cardW = preset.w - pad * 2;
+    const cardH = preset.h - pad * 2;
+
+    // Aged parchment poster base
+    mctx.save();
+    mctx.fillStyle = "#efe4ce";
+    mctx.fillRect(pad, pad, cardW, cardH);
+
+    // Heavy double ink border
+    const b1 = Math.max(10, Math.round(cardW * 0.016));
+    mctx.strokeStyle = "#1c1917";
+    mctx.lineWidth = b1;
+    mctx.strokeRect(pad + b1, pad + b1, cardW - b1 * 2, cardH - b1 * 2);
+
+    mctx.lineWidth = Math.max(4, Math.round(b1 * 0.35));
+    mctx.strokeRect(pad + b1 * 2.2, pad + b1 * 2.2, cardW - b1 * 4.4, cardH - b1 * 4.4);
+
+    // Top "BAYOU OUTLAW" stamp header
+    const headY = pad + cardH * 0.12;
+    mctx.fillStyle = "#1c1917";
+    mctx.font = `900 ${Math.round(cardH * 0.068)}px Georgia, serif`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    mctx.fillText("BAYOU OUTLAW", preset.w / 2, headY);
+
+    // Photo frame with warm vintage contrast tint
+    const artX = pad + b1 * 3.2;
+    const artY = pad + cardH * 0.19;
+    const artW = cardW - b1 * 6.4;
+    const artH = cardH * 0.56;
+    const s = Math.max(artW / work.width, artH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.rect(artX, artY, artW, artH);
+    mctx.clip();
+    mctx.drawImage(up, Math.round(artX + (artW - dw) / 2), Math.round(artY + (artH - dh) / 2));
+    mctx.fillStyle = "rgba(180, 120, 45, 0.14)";
+    mctx.fillRect(artX, artY, artW, artH);
+    mctx.restore();
+
+    mctx.strokeStyle = "#1c1917";
+    mctx.lineWidth = Math.max(6, Math.round(b1 * 0.6));
+    mctx.strokeRect(artX, artY, artW, artH);
+
+    // Bottom heavy woodblock headline & reward subtext
+    const footY = artY + artH + cardH * 0.095;
+    const tSize = Math.min(Math.round(cardH * 0.052), Math.round((artW * 0.96) / Math.max(8, title.length * 0.56)));
+    mctx.fillStyle = "#991b1b";
+    mctx.font = `900 ${tSize}px Impact, "Arial Black", sans-serif`;
+    mctx.fillText(title.slice(0, 26), preset.w / 2, footY);
+
+    mctx.fillStyle = "#1c1917";
+    mctx.font = `800 ${Math.round(cardH * 0.026)}px Georgia, serif`;
+    mctx.fillText(sub.slice(0, 42), preset.w / 2, footY + cardH * 0.068);
+    mctx.restore();
+
+    applyDistressGrit(mctx, preset.w, preset.h, 0.28);
+  }
+  else if (style === "tactical_patch") {
+    const cx = preset.w / 2, cy = preset.h / 2;
+    const minDim = Math.min(preset.w, preset.h);
+    const pw = minDim * 0.88;
+    const ph = minDim * 0.66;
+    const px = cx - pw / 2;
+    const py = cy - ph / 2;
+    const rad = minDim * 0.08;
+
+    // Tactical embroidered morale patch base
+    mctx.save();
+    mctx.shadowColor = "rgba(0,0,0,0.45)";
+    mctx.shadowBlur = Math.round(minDim * 0.025);
+    mctx.shadowOffsetY = Math.round(minDim * 0.012);
+    mctx.beginPath();
+    mctx.roundRect(px, py, pw, ph, rad);
+    mctx.fillStyle = "#1b2620";
+    mctx.fill();
+    mctx.restore();
+
+    // Merrowed outer border + dashed stitch line
+    mctx.beginPath();
+    mctx.roundRect(px, py, pw, ph, rad);
+    mctx.lineWidth = Math.max(12, minDim * 0.022);
+    mctx.strokeStyle = "#4d5d4e";
+    mctx.stroke();
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.roundRect(px + minDim * 0.024, py + minDim * 0.024, pw - minDim * 0.048, ph - minDim * 0.048, rad * 0.75);
+    mctx.setLineDash([Math.round(minDim * 0.02), Math.round(minDim * 0.012)]);
+    mctx.lineWidth = Math.max(4, minDim * 0.006);
+    mctx.strokeStyle = accent;
+    mctx.stroke();
+    mctx.restore();
+
+    // Left circular wildlife emblem inside patch
+    const artR = ph * 0.36;
+    const artCx = px + pw * 0.27;
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(artCx, cy, artR, 0, Math.PI * 2);
+    mctx.clip();
+    const s = Math.max((artR * 2) / work.width, (artR * 2) / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+    mctx.drawImage(up, Math.round(artCx - dw / 2), Math.round(cy - dh / 2));
+    mctx.restore();
+
+    mctx.beginPath();
+    mctx.arc(artCx, cy, artR, 0, Math.PI * 2);
+    mctx.lineWidth = Math.max(6, minDim * 0.009);
+    mctx.strokeStyle = accent;
+    mctx.stroke();
+
+    // Right stencil text block
+    const textX = px + pw * 0.68;
+    const maxTextW = pw * 0.48;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+
+    mctx.fillStyle = accent;
+    mctx.font = `800 ${Math.round(ph * 0.065)}px monospace`;
+    mctx.fillText("ACADIANA • LA", textX, cy - ph * 0.22);
+
+    const tSize = Math.min(Math.round(ph * 0.115), Math.round(maxTextW / Math.max(7, title.length * 0.56)));
+    mctx.fillStyle = "#f3f4f1";
+    mctx.font = `900 ${tSize}px Impact, "Arial Black", sans-serif`;
+    mctx.fillText(title.slice(0, 20), textX, cy);
+
+    mctx.fillStyle = "#a7b8ad";
+    mctx.font = `700 ${Math.round(ph * 0.055)}px -apple-system, sans-serif`;
+    mctx.fillText(sub.slice(0, 26), textX, cy + ph * 0.21);
+  }
+  else if (style === "funny_tee") {
+    const padX = Math.round(preset.w * 0.06);
+    const topBand = Math.round(preset.h * 0.16);
+    const botBand = Math.round(preset.h * 0.16);
+    const artW = preset.w - padX * 2;
+    const artH = preset.h - topBand - botBand;
+
+    // Top bold punchline headline (outlined so it pops on both light and dark tees)
+    const topSize = Math.min(Math.round(topBand * 0.48), Math.round((preset.w * 0.88) / Math.max(8, title.length * 0.56)));
+    mctx.font = `900 ${topSize}px Impact, "Arial Black", sans-serif`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    drawOutlinedText(mctx, title.slice(0, 28), preset.w / 2, topBand * 0.54, "#faf6ee", primary);
+
+    // Center framed wildlife photo with rounded corners + accent border
+    const s = Math.min(artW / work.width, artH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const dx = Math.round((preset.w - dw) / 2);
+    const dy = Math.round(topBand + (artH - dh) / 2);
+    const up = prepArt(dw, dh);
+    const rad = Math.round(Math.min(dw, dh) * 0.04);
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.roundRect(dx, dy, dw, dh, rad);
+    mctx.clip();
+    mctx.drawImage(up, dx, dy);
+    mctx.restore();
+
+    mctx.beginPath();
+    mctx.roundRect(dx, dy, dw, dh, rad);
+    mctx.lineWidth = Math.max(8, Math.round(Math.min(preset.w, preset.h) * 0.01));
+    mctx.strokeStyle = accent;
+    mctx.stroke();
+
+    // Bottom punchline banner
+    const botSize = Math.min(Math.round(botBand * 0.38), Math.round((preset.w * 0.88) / Math.max(10, sub.length * 0.52)));
+    mctx.font = `800 ${botSize}px "Arial Black", sans-serif`;
+    drawOutlinedText(mctx, sub.slice(0, 36), preset.w / 2, topBand + artH + botBand * 0.48, accent, "#0e1714");
+  }
+  else if (style === "vintage_badge") {
+    const cx = preset.w / 2, cy = preset.h / 2;
+    const minDim = Math.min(preset.w, preset.h);
+    const outerR = minDim * 0.45;
+    const innerR = outerR * 0.76;
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+    mctx.fillStyle = "#f7f2e8";
+    mctx.fill();
+
+    mctx.lineWidth = Math.max(8, minDim * 0.018);
+    mctx.strokeStyle = primary;
+    mctx.stroke();
+
+    mctx.beginPath();
+    mctx.arc(cx, cy, outerR * 0.93, 0, Math.PI * 2);
+    mctx.lineWidth = Math.max(4, minDim * 0.006);
+    mctx.strokeStyle = accent;
+    mctx.stroke();
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+    mctx.clip();
+    const s = Math.max((innerR * 2) / work.width, (innerR * 2) / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+    mctx.drawImage(up, Math.round(cx - dw / 2), Math.round(cy - dh / 2));
+    mctx.restore();
+
+    mctx.beginPath();
+    mctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+    mctx.lineWidth = Math.max(6, minDim * 0.01);
+    mctx.strokeStyle = primary;
+    mctx.stroke();
+
+    const textR = (outerR * 0.93 + innerR) / 2;
+    const fontSize = Math.round(minDim * 0.044);
+    mctx.fillStyle = primary;
+    mctx.font = `800 ${fontSize}px Georgia, serif`;
+    mctx.textAlign = "center";
+    mctx.textBaseline = "middle";
+    drawCurvedText(mctx, title.slice(0, 26), cx, cy, textR, -Math.PI * 0.78, -Math.PI * 0.22);
+
+    const subSize = Math.round(minDim * 0.025);
+    mctx.fillStyle = accent;
+    mctx.font = `700 ${subSize}px -apple-system, sans-serif`;
+    const shortSub = sub.slice(0, 32);
+    const chars = shortSub.split("");
+    const step = (Math.PI * 0.56) / Math.max(1, chars.length - 1);
+    chars.forEach((ch, idx) => {
+      const ang = chars.length === 1 ? Math.PI * 0.5 : (Math.PI * 0.78 - idx * step);
+      mctx.save();
+      mctx.translate(cx + Math.cos(ang) * textR, cy + Math.sin(ang) * textR);
+      mctx.rotate(ang - Math.PI / 2);
+      mctx.fillText(ch, 0, 0);
+      mctx.restore();
+    });
+    mctx.restore();
+  }
+  else if (style === "polaroid_post") {
+    const pad = Math.round(Math.min(preset.w, preset.h) * 0.055);
+    const cardW = preset.w - pad * 2;
+    const cardH = preset.h - pad * 2;
+    const border = Math.round(Math.min(cardW, cardH) * 0.045);
+    const footerH = Math.round(cardH * 0.19);
+
+    mctx.save();
+    mctx.shadowColor = "rgba(0,0,0,0.35)";
+    mctx.shadowBlur = Math.round(pad * 0.6);
+    mctx.shadowOffsetY = Math.round(pad * 0.25);
+    mctx.fillStyle = "#faf6ee";
+    mctx.fillRect(pad, pad, cardW, cardH);
+    mctx.restore();
+
+    mctx.strokeStyle = accent;
+    mctx.lineWidth = Math.max(3, Math.round(pad * 0.04));
+    mctx.strokeRect(pad + border * 0.5, pad + border * 0.5, cardW - border, cardH - border);
+
+    const photoX = pad + border;
+    const photoY = pad + border;
+    const photoW = cardW - border * 2;
+    const photoH = cardH - border - footerH;
+    const s = Math.max(photoW / work.width, photoH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+
+    mctx.save();
+    mctx.beginPath();
+    mctx.rect(photoX, photoY, photoW, photoH);
+    mctx.clip();
+    mctx.drawImage(up, Math.round(photoX + (photoW - dw) / 2), Math.round(photoY + (photoH - dh) / 2));
+    mctx.restore();
+
+    const textY = photoY + photoH + footerH * 0.38;
+    mctx.fillStyle = primary;
+    mctx.font = `800 ${Math.round(footerH * 0.32)}px Georgia, serif`;
+    mctx.textAlign = "center";
+    mctx.fillText(title.slice(0, 34), preset.w / 2, textY);
+
+    mctx.fillStyle = accent;
+    mctx.font = `700 ${Math.round(footerH * 0.17)}px -apple-system, sans-serif`;
+    mctx.fillText(sub.slice(0, 46), preset.w / 2, textY + footerH * 0.32);
+  }
+  else if (style === "diecut_sticker") {
+    const availW = Math.round(preset.w * 0.86);
+    const availH = Math.round(preset.h * 0.86);
+    const s = Math.min(availW / work.width, availH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+    const x = Math.round((preset.w - dw) / 2);
+    const y = Math.round((preset.h - dh) / 2);
+    const borderSize = Math.max(14, Math.round(Math.min(preset.w, preset.h) * 0.028));
+
+    const sil = document.createElement("canvas");
+    sil.width = dw + borderSize * 2;
+    sil.height = dh + borderSize * 2;
+    const sctx = sil.getContext("2d");
+    const steps = 24;
+    for (let i = 0; i < steps; i++) {
+      const ang = (i / steps) * Math.PI * 2;
+      sctx.drawImage(up, borderSize + Math.cos(ang) * borderSize, borderSize + Math.sin(ang) * borderSize);
+    }
+    sctx.globalCompositeOperation = "source-in";
+    sctx.fillStyle = "#ffffff";
+    sctx.fillRect(0, 0, sil.width, sil.height);
+
+    mctx.save();
+    mctx.shadowColor = "rgba(0, 0, 0, 0.38)";
+    mctx.shadowBlur = Math.round(borderSize * 0.8);
+    mctx.shadowOffsetY = Math.round(borderSize * 0.3);
+    mctx.drawImage(sil, x - borderSize, y - borderSize);
+    mctx.restore();
+
+    mctx.drawImage(up, x, y);
+  }
+  else if (style === "brush_vignette") {
+    const availW = Math.round(preset.w * 0.92);
+    const availH = Math.round(preset.h * 0.92);
+    const s = Math.min(availW / work.width, availH / work.height);
+    const dw = Math.round(work.width * s), dh = Math.round(work.height * s);
+    const up = prepArt(dw, dh);
+
+    const masked = document.createElement("canvas");
+    masked.width = dw;
+    masked.height = dh;
+    const kctx = masked.getContext("2d");
+    kctx.drawImage(up, 0, 0);
+
+    kctx.globalCompositeOperation = "destination-in";
+    kctx.save();
+    kctx.translate(dw / 2, dh / 2);
+    kctx.scale(dw / 2, dh / 2);
+    const grad = kctx.createRadialGradient(0, 0, 0.58, 0, 0, 0.98);
+    grad.addColorStop(0, "rgba(0,0,0,1)");
+    grad.addColorStop(0.75, "rgba(0,0,0,0.92)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    kctx.fillStyle = grad;
+    kctx.beginPath();
+    kctx.arc(0, 0, 1, 0, Math.PI * 2);
+    kctx.fill();
+    kctx.restore();
+
+    mctx.drawImage(masked, Math.round((preset.w - dw) / 2), Math.round((preset.h - dh) / 2));
+  }
+
+  return { master, resolvedBg };
+}
+
+async function processActiveImage() {
+  if (state.activeIndex < 0 || !state.items[state.activeIndex]) return;
+  const item = state.items[state.activeIndex];
+  const img = item.img;
+
+  let presetKey = el("presetSelect").value;
+  if (presetKey === "auto") presetKey = chooseBestPreset(img.naturalWidth, img.naturalHeight);
+  const preset = PRESETS[presetKey];
+
+  const { master, resolvedBg } = renderPresetMaster(img, preset);
+  const baseName = item.file.name.replace(/\.[^.]+$/, "");
+  const outFilename = `${baseName}__${state.designStyle}__${preset.slug}_${preset.w}x${preset.h}_300DPI.png`;
+
+  state.lastCleanCanvas = master;
+  state.lastPreset = preset;
+  state.lastResolvedBg = resolvedBg;
+  state.lastFilename = outFilename;
+
+  drawPreviewCanvas();
+  generateAutoListingCopy();
+
+  el("activeFileName").textContent = `${item.file.name} → ${DESIGN_LABELS[state.designStyle]} (${preset.name})`;
+  el("statDesign").textContent = DESIGN_LABELS[state.designStyle];
+  el("statTarget").textContent = `${preset.name} (${preset.w}×${preset.h})`;
+  el("statBg").textContent = describeBgMode(resolvedBg, preset);
+  el("statStatus").textContent = "300 DPI Print-Ready (0 Warnings)";
+
+  const dlBtn = el("downloadCurrentBtn");
+  dlBtn.disabled = false;
+  dlBtn.textContent = `Download ${DESIGN_LABELS[state.designStyle]} for ${preset.name}`;
+
+  el("download8PackBtn").disabled = false;
+  el("holdOrigBtn").disabled = false;
+  el("copyChecklistBtn").disabled = false;
+  el("sampleColorsBtn").disabled = false;
+  renderPackGrid(true);
+}
+
+function drawPreviewCanvas() {
+  if (!state.lastCleanCanvas || !state.lastPreset || state.activeIndex < 0) return;
+  const item = state.items[state.activeIndex];
+  const preset = state.lastPreset;
+  const prev = el("previewCanvas");
+  prev.hidden = false;
+  el("emptyHint").hidden = true;
+  prev.width = preset.w;
+  prev.height = preset.h;
+  const pctx = prev.getContext("2d");
+
+  if (state.showingOriginal) {
+    pctx.fillStyle = "#111615";
+    pctx.fillRect(0, 0, preset.w, preset.h);
+    const s = Math.min(preset.w / item.img.naturalWidth, preset.h / item.img.naturalHeight);
+    const w = Math.round(item.img.naturalWidth * s);
+    const h = Math.round(item.img.naturalHeight * s);
+    pctx.drawImage(item.img, (preset.w - w)/2, (preset.h - h)/2, w, h);
+    return;
+  }
+
+  pctx.drawImage(state.lastCleanCanvas, 0, 0);
+  if (el("optGuides").checked) {
+    const margin = Math.round(Math.min(preset.w, preset.h) * 0.03);
+    pctx.strokeStyle = "rgba(56, 189, 248, 0.75)";
+    pctx.lineWidth = Math.max(4, Math.round(preset.w / 450));
+    pctx.setLineDash([18, 12]);
+    pctx.strokeRect(margin, margin, preset.w - margin * 2, preset.h - margin * 2);
+  }
+}
+
+function renderPackGrid(enabled) {
+  const grid = el("packGrid");
+  grid.innerHTML = "";
+  Object.entries(PRESETS).filter(([, p]) => p.inPack).forEach(([key, p]) => {
+    const resolvedBg = resolveBgMode(p);
+    const bgTag = resolvedBg === "transparent" ? "Transparent PNG" : (resolvedBg === "white" ? "White Base" : "Archival Cream Fill");
+    const card = document.createElement("div");
+    card.className = "pack-card";
+    card.innerHTML = `
+      <div>
+        <strong>${p.name}</strong>
+        <span>${p.w} × ${p.h} px (${p.inches}) • 300 DPI</span>
+        <span style="color:var(--accent);">${bgTag}</span>
+      </div>
+      <div class="pack-actions">
+        <button class="pack-dl-btn" ${enabled ? "" : "disabled"}>Download PNG</button>
+        <button class="pack-copy-btn" ${enabled ? "" : "disabled"}>Copy Checklist</button>
+      </div>
+    `;
+    const btns = card.querySelectorAll("button");
+    btns[0].onclick = () => exportSinglePresetByKey(key);
+    btns[1].onclick = () => copyChecklistForPreset(p);
+    grid.appendChild(card);
+  });
+}
+
+function renderQueue() {
+  const list = el("queueList");
+  list.innerHTML = "";
+  el("queueCount").textContent = state.items.length;
+  state.items.forEach((item, idx) => {
+    const div = document.createElement("div");
+    div.className = "queue-item" + (idx === state.activeIndex ? " active" : "");
+    div.innerHTML = `
+      <img class="queue-thumb" src="${item.url}" alt="" />
+      <div class="queue-meta">
+        <div class="name">${item.file.name}</div>
+        <div class="sub">${item.img.naturalWidth}×${item.img.naturalHeight} px</div>
+      </div>
+    `;
+    div.onclick = () => {
+      state.activeIndex = idx;
+      const cleanName = item.file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").toUpperCase();
+      el("titleText").value = cleanName;
+      sampleDominantColorsFromImage(item.img);
+      renderQueue();
+      processActiveImage();
+    };
+    list.appendChild(div);
+  });
+}
+
+function handleFiles(fileList) {
+  const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
+  if (!files.length) return;
+  let loaded = 0;
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      state.items.push({ file, url, img });
+      loaded++;
+      if (loaded === files.length) {
+        state.activeIndex = state.activeIndex === -1 ? 0 : state.items.length - files.length;
+        const active = state.items[state.activeIndex];
+        el("titleText").value = active.file.name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").toUpperCase();
+        sampleDominantColorsFromImage(active.img);
+        renderQueue();
+        processActiveImage();
+      }
+    };
+    img.src = url;
+  });
+}
+
+async function canvasTo300DpiBytes(canvas) {
+  const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+  const buf = await blob.arrayBuffer();
+  return inject300DpiPngBytes(buf);
+}
+
+async function exportSinglePresetByKey(key) {
+  if (state.activeIndex < 0) return;
+  const item = state.items[state.activeIndex];
+  const preset = PRESETS[key];
+  const baseName = item.file.name.replace(/\.[^.]+$/, "");
+  const outFilename = `${baseName}__${state.designStyle}__${preset.slug}_${preset.w}x${preset.h}_300DPI.png`;
+
+  const { master, resolvedBg } = renderPresetMaster(item.img, preset);
+  const dpiBytes = await canvasTo300DpiBytes(master);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([dpiBytes], { type: "image/png" }));
+  a.download = outFilename;
+  a.click();
+
+  state.lastPreset = preset;
+  state.lastFilename = outFilename;
+  state.lastResolvedBg = resolvedBg;
+
+  const banner = el("downloadBanner");
+  banner.hidden = false;
+  el("bannerTitle").textContent = `Downloaded [${DESIGN_LABELS[state.designStyle]}] for: ${preset.name} (${preset.inches})`;
+  el("bannerMeta").textContent = `Upload to Printify → ${preset.placement} • ${preset.w} × ${preset.h} px @ 300 DPI`;
+  el("bannerFilename").textContent = outFilename;
+  log(`DOWNLOADED FOR [${preset.name}]: ${outFilename}`);
+}
+
+async function exportCurrentCleanPng() {
+  if (!state.lastCleanCanvas || !state.lastPreset || state.activeIndex < 0) return;
+  const preset = state.lastPreset;
+  const outFilename = state.lastFilename;
+
+  const dpiBytes = await canvasTo300DpiBytes(state.lastCleanCanvas);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([dpiBytes], { type: "image/png" }));
+  a.download = outFilename;
+  a.click();
+
+  const banner = el("downloadBanner");
+  banner.hidden = false;
+  el("bannerTitle").textContent = `Downloaded [${DESIGN_LABELS[state.designStyle]}] for: ${preset.name} (${preset.inches})`;
+  el("bannerMeta").textContent = `Upload to Printify → ${preset.placement} • ${preset.w} × ${preset.h} px @ 300 DPI`;
+  el("bannerFilename").textContent = outFilename;
+  log(`DOWNLOADED FOR [${preset.name}]: ${outFilename}`);
+}
+
+async function export8ProductPackZip() {
+  if (state.activeIndex < 0) return;
+  const item = state.items[state.activeIndex];
+  const baseName = item.file.name.replace(/\.[^.]+$/, "");
+  const btn = el("download8PackBtn");
+  btn.disabled = true;
+  btn.textContent = "Building 8-Product Designed ZIP...";
+
+  const packEntries = Object.entries(PRESETS).filter(([, p]) => p.inPack);
+  const zipFiles = [];
+  const manifestLines = [
+    `Bayou Wonder — Printify 8-Product Design Pack`,
+    `Design Style: ${DESIGN_LABELS[state.designStyle]}`,
+    `Source Image: ${item.file.name}\n`,
+    `SHOPIFY / PRINTIFY LISTING COPY:`,
+    `Title: ${el("listingTitleBox").value}`,
+    `Tags : ${el("listingTagsBox").value}`,
+    `\n${el("listingDescBox").value}\n`,
+    `PRODUCT FILES:`
+  ];
+
+  for (let i = 0; i < packEntries.length; i++) {
+    const [, preset] = packEntries[i];
+    btn.textContent = `Rendering ${i + 1}/${packEntries.length}: ${preset.name}...`;
+    await new Promise(r => setTimeout(r, 15));
+    const { master, resolvedBg } = renderPresetMaster(item.img, preset);
+    const dpiBytes = await canvasTo300DpiBytes(master);
+    const fname = `${baseName}__${state.designStyle}__${preset.slug}_${preset.w}x${preset.h}_300DPI.png`;
+    zipFiles.push({ name: fname, data: dpiBytes });
+    manifestLines.push(
+      `[ ] ${preset.name} (${preset.inches})`,
+      `    File       : ${fname}`,
+      `    Placement  : ${preset.placement}`,
+      `    Background : ${describeBgMode(resolvedBg, preset)}\n`
+    );
+  }
+
+  zipFiles.push({
+    name: "README_Printify_Listing_And_Checklist.txt",
+    data: new TextEncoder().encode(manifestLines.join("\n"))
+  });
+
+  const zipBlob = buildZipBlob(zipFiles);
+  const zipName = `${baseName}__${state.designStyle}__8-Product_Printify_300DPI_Pack.zip`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(zipBlob);
+  a.download = zipName;
+  a.click();
+
+  btn.disabled = false;
+  btn.textContent = "Download 8-Product Printify Pack (.ZIP)";
+
+  const banner = el("downloadBanner");
+  banner.hidden = false;
+  el("bannerTitle").textContent = `Downloaded 8-Product Printify Pack ZIP (${DESIGN_LABELS[state.designStyle]})`;
+  el("bannerMeta").textContent = `Includes all 8 300 DPI PNGs + Shopify/Printify Listing Copy & Checklist TXT`;
+  el("bannerFilename").textContent = zipName;
+  log(`EXPORTED 8-PRODUCT DESIGN ZIP: ${zipName}`);
+}
+
+// Joke & listing event listeners
+el("randomJokeBtn").onclick = () => generateNextJoke(false);
+el("putJokeOnDesignBtn").onclick = () => generateNextJoke(true);
+el("animalSelect").onchange = () => { generateAutoListingCopy(); };
+el("descTone").onchange = () => { generateAutoListingCopy(); };
+el("regenDescBtn").onclick = () => { generateAutoListingCopy(); log("Regenerated Shopify & Printify listing copy."); };
+
+el("copyFullListingBtn").onclick = () => {
+  const full = [
+    `TITLE: ${el("listingTitleBox").value}`,
+    ``,
+    el("listingDescBox").value,
+    ``,
+    `TAGS: ${el("listingTagsBox").value}`
+  ].join("\n");
+  navigator.clipboard.writeText(full);
+  log("Copied complete Shopify & Printify Title + Description + Tags to clipboard.");
+};
+
+// Design template buttons
+document.querySelectorAll(".design-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".design-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.designStyle = btn.dataset.design;
+    if (state.designStyle === "diecut_sticker") el("presetSelect").value = "sticker_4x4";
+    if (state.designStyle === "funny_tee") el("descTone").value = "funny";
+    processActiveImage();
+  };
+});
+
+el("sampleColorsBtn").onclick = () => {
+  if (state.activeIndex >= 0) {
+    sampleDominantColorsFromImage(state.items[state.activeIndex].img);
+    processActiveImage();
+  }
+};
+
+// Drag/drop, click, paste
+const dz = el("dropzone");
+dz.onclick = () => el("fileInput").click();
+dz.ondragover = e => { e.preventDefault(); dz.classList.add("dragover"); };
+dz.ondragleave = () => dz.classList.remove("dragover");
+dz.ondrop = e => {
+  e.preventDefault();
+  dz.classList.remove("dragover");
+  handleFiles(e.dataTransfer.files);
+};
+el("fileInput").onchange = e => handleFiles(e.target.files);
+
+window.addEventListener("paste", e => {
+  const items = e.clipboardData?.items;
+  if (!items) return;
+  const files = [];
+  for (const it of items) {
+    if (it.type.startsWith("image/")) {
+      const f = it.getAsFile();
+      if (f) files.push(new File([f], `Bayou_Wonder_Art_${Date.now()}.png`, { type: f.type }));
+    }
+  }
+  if (files.length) handleFiles(files);
+});
+
+const holdBtn = el("holdOrigBtn");
+holdBtn.onmousedown = () => { state.showingOriginal = true; drawPreviewCanvas(); };
+holdBtn.onmouseup = () => { state.showingOriginal = false; drawPreviewCanvas(); };
+holdBtn.onmouseleave = () => { state.showingOriginal = false; drawPreviewCanvas(); };
+holdBtn.ontouchstart = e => { e.preventDefault(); state.showingOriginal = true; drawPreviewCanvas(); };
+holdBtn.ontouchend = () => { state.showingOriginal = false; drawPreviewCanvas(); };
+
+el("copyChecklistBtn").onclick = () => {
+  if (state.lastPreset) copyChecklistForPreset(state.lastPreset, state.lastFilename);
+};
+el("bannerCopyChecklistBtn").onclick = () => {
+  if (state.lastPreset) copyChecklistForPreset(state.lastPreset, state.lastFilename);
+};
+
+["presetSelect", "bgMode", "optTrim", "optKnockout", "optRepair", "optGuides", "primaryColor", "accentColor"].forEach(id => {
+  el(id).onchange = () => { renderPackGrid(state.activeIndex >= 0); processActiveImage(); };
+});
+["titleText", "subText"].forEach(id => {
+  el(id).oninput = () => { generateAutoListingCopy(); processActiveImage(); };
+});
+el("sharpSlider").oninput = e => {
+  el("sharpVal").textContent = `${e.target.value}%`;
+  processActiveImage();
+};
+el("downloadCurrentBtn").onclick = exportCurrentCleanPng;
+el("download8PackBtn").onclick = export8ProductPackZip;
+
+generateAutoListingCopy();
+renderPackGrid(false);
+
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea, select")) return;
+  if (e.key === "j" || e.key === "J") { e.preventDefault(); generateNextJoke(false); }
+  const map = {"1":"clean_art","2":"apex_crest","3":"neon_synth","4":"grunge_wanted","5":"tactical_patch","6":"funny_tee","7":"vintage_badge","8":"diecut_sticker"};
+  if (map[e.key]) {
+    const btn = document.querySelector(`.design-btn[data-design="${map[e.key]}"]`);
+    if (btn) btn.click();
+  }
+});
+
+</script>
+</body>
+</html>
